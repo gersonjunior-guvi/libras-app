@@ -19,7 +19,7 @@ O conteúdo visual é composto **apenas por imagens**. Um sinal com movimento é
 
 ### Fora do escopo do MVP
 
-Ligas, rankings, corações, conquistas, revisão espaçada, vídeos e áudio.
+Ligas, rankings, corações, revisão espaçada e vídeos.
 
 ## Arquitetura
 
