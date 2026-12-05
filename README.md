@@ -12,7 +12,8 @@ Oferecer um caminho simples e constante para aprender Libras no celular:
 - **Streak** como único mecanismo de retenção: completar ao menos uma lição por dia mantém a sequência.
 - **XP** como pontuação acumulada.
 - **Meta diária** (1, 3, 5 ou 8 lições) como alvo pessoal, exibido no progresso do dia. Ela não muda a regra do streak.
-- **Estudos por trilha**: páginas de conteúdo, na aba "Estudar", que ensinam o assunto passo a passo antes das lições. São recomendados, mas não bloqueiam lições nem dão XP.
+- **Conquistas**: 15 conquistas fixas (lições, lições sem erro, revisão, XP, streak e módulos), desbloqueadas ao concluir uma lição e listadas no perfil com o progresso de cada uma.
+- **Estudos**: páginas de conteúdo, na aba "Estudar", que ensinam um assunto passo a passo. Ficam divididos em grupos de estudo (ex.: "Primeiros passos"), sem ligação com as trilhas. São recomendados, mas não bloqueiam lições, não dão XP e não contam para o streak.
 - **Alfabeto e números** sempre disponíveis para consulta.
 
 O conteúdo visual é composto **apenas por imagens**. Um sinal com movimento é mostrado como uma sequência de imagens.
@@ -23,20 +24,28 @@ Ligas, rankings, corações, revisão espaçada e vídeos.
 
 ## Arquitetura
 
-Monorepo com três partes que conversam por contratos compartilhados:
+Monorepo com app mobile, CMS web, BFF e banco no Supabase, que conversam por contratos compartilhados:
 
 ```
-┌──────────────┐   HTTPS + JWT    ┌──────────────┐    SQL     ┌────────────────┐
-│  App mobile  │ ───────────────▶ │     BFF      │ ─────────▶ │    Supabase    │
-│ React Native │                  │   Fastify    │            │ Postgres + Auth│
-└──────┬───────┘                  └──────────────┘            └────────────────┘
-       │            login                                             ▲
-       └──────────────────────────────────────────────────────────────┘
+┌──────────────┐  HTTPS + JWT
+│  App mobile  │ ─────────────┐
+│ React Native │              │
+└──────────────┘              ▼
+                       ┌──────────────┐    SQL     ┌──────────────────┐
+                       │     BFF      │ ─────────▶ │     Supabase     │
+                       │   Fastify    │            │ Postgres + Auth  │
+                       └──────────────┘            │    + Storage     │
+┌──────────────┐              ▲                    └──────────────────┘
+│   CMS web    │ ─────────────┘                             ▲
+│   Next.js    │   /v1 + JWT                                │
+└──────────────┘                                            │
+      App e CMS fazem login direto no Supabase Auth ────────┘
 ```
 
 - **App mobile** (`apps/mobile`): Expo + Expo Router. Usa o Supabase **somente para autenticação**. Todos os dados de negócio vêm do BFF.
+- **CMS web** (`apps/admin`): Next.js para os operadores de conteúdo editarem trilhas, módulos, lições, exercícios, sinais e estudos. Encaminha `/v1` para o BFF. Não há rascunho: o conteúdo nasce oculto e o operador o torna visível quando estiver pronto.
 - **BFF** (`apps/bff`): Node.js + Fastify, stateless. Valida o JWT do Supabase, corrige as respostas no servidor (fonte da verdade) e calcula XP e streak. Endpoints são moldados pelas telas do app (ex.: `GET /v1/home`).
-- **Supabase** (`supabase/`): Postgres e Auth. As tabelas ficam no schema `app`, que não é exposto pela Data API. O app nunca acessa o banco diretamente.
+- **Supabase** (`supabase/`): Postgres, Auth e Storage (imagens dos sinais), num projeto **na nuvem** (não há Supabase local). As tabelas ficam no schema `app`, que não é exposto pela Data API. O app nunca acessa o banco diretamente.
 - **Contratos** (`packages/contracts`): schemas Zod e tipos compartilhados entre app e BFF. É a fonte única de verdade dos dados trocados pela API.
 
 ## Estrutura do repositório
@@ -44,6 +53,7 @@ Monorepo com três partes que conversam por contratos compartilhados:
 ```
 apps/
   mobile/          # App React Native (Expo)
+  admin/           # CMS web em Next.js para os operadores de conteúdo
   bff/             # Backend for Frontend em Node.js + Fastify
 packages/
   contracts/       # Schemas Zod e tipos da API
@@ -51,61 +61,31 @@ packages/
   eslint-config/   # Configuração ESLint compartilhada
 supabase/          # Migrations e seed (Supabase CLI)
 docs/
-  design/          # Inventário de telas e tokens do design
+  running-locally.md  # Guia para rodar todas as camadas
+  design/             # Inventário de telas e tokens do design
 ```
-
-## Status atual
-
-| Parte                | Situação                                                                                                           |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `apps/mobile`        | Telas de início, lição, recompensa, estudo, alfabeto, ajustes, onboarding e login implementadas com dados mockados |
-| `packages/contracts` | Schemas de home, lição, exercícios, estudo, perfil, streak e formato de erro                                       |
-| `apps/bff`           | Esqueleto: Fastify, env, error handler, `GET /health`, `LocalDate`, `Clock` e `Result`. Sem módulos ainda          |
-| `supabase/`          | Ainda não criado                                                                                                   |
-
-Enquanto o BFF e o Supabase não existem, as funções em `features/*/api/` do app retornam mocks validados pelos mesmos schemas de `contracts`. Quando os endpoints estiverem prontos, apenas essas funções mudam.
 
 ## Primeiros passos
 
-### Pré-requisitos
-
-- Node.js LTS
-- [pnpm](https://pnpm.io/) (versão definida em `package.json`). **Não use npm nem yarn.**
-- Android Emulator, simulador iOS ou dispositivo físico com um development build do Expo
-- Docker e [Supabase CLI](https://supabase.com/docs/guides/cli), quando o backend estiver disponível
-
-### Instalação
+O passo a passo completo (pré-requisitos, variáveis de ambiente, banco, como subir cada camada e problemas comuns) está em [`docs/running-locally.md`](./docs/running-locally.md). O resumo:
 
 ```bash
 pnpm install
+
+# Copie os .env.example e preencha com os valores do projeto Supabase
+#   apps/bff/.env.example     -> apps/bff/.env
+#   apps/mobile/.env.example  -> apps/mobile/.env
+#   apps/admin/.env.example   -> apps/admin/.env.local
+
+pnpm --filter bff dev             # Terminal 1: BFF em http://localhost:3000
+pnpm --filter admin dev           # Terminal 2: CMS em http://localhost:5173
+adb reverse tcp:3000 tcp:3000     # Terminal 3: liga o aparelho ao BFF local
+pnpm --filter mobile start        #             e sobe o Expo dev server
 ```
 
-### Rodar o app
+O app usa bibliotecas com código nativo (como `react-native-mmkv`), então precisa de um **development build** (`pnpm --filter mobile android`), não do Expo Go. Com `EXPO_PUBLIC_USE_MOCKS=true` ele roda sem o BFF, usando as fixtures de desenvolvimento.
 
-```bash
-pnpm --filter mobile start      # Expo dev server
-pnpm --filter mobile android    # Development build no Android
-pnpm --filter mobile ios        # Development build no iOS
-```
-
-O app usa bibliotecas com código nativo (como `react-native-mmkv`), então precisa de um **development build**, não do Expo Go.
-
-A URL do BFF é lida de `EXPO_PUBLIC_API_URL`. Em desenvolvimento local, use `http://localhost:3000` e encaminhe a porta do aparelho para o BFF da máquina:
-
-```bash
-adb reverse tcp:3000 tcp:3000   # Vale para o emulador e para o celular via USB
-adb reverse --list              # Confere se o encaminhamento está ativo
-```
-
-O encaminhamento se perde sempre que o emulador reinicia ou o cabo é reconectado, então o comando precisa ser refeito. Sem ele, o app não alcança o BFF e mostra erros como "Não foi possível abrir o estudo". Depois de alterar o `.env`, reinicie o Metro.
-
-### Rodar o backend (quando disponível)
-
-```bash
-supabase start                  # Supabase local (requer Docker)
-supabase db reset               # Recria o banco com migrations + seed
-pnpm --filter bff dev           # BFF com recarga automática
-```
+O banco é um projeto Supabase **na nuvem**. **Nunca** rode `supabase db reset` contra ele: o comando apaga todos os dados.
 
 ## Comandos úteis
 
@@ -114,6 +94,7 @@ pnpm lint                       # Lint de todos os pacotes
 pnpm typecheck                  # Typecheck de todos os pacotes
 pnpm test                       # Testes de todos os pacotes
 pnpm --filter <pacote> test     # Testes de um pacote
+pnpm --filter bff test:integration  # Testes de integração do BFF (banco na nuvem)
 pnpm format                     # Formata o código com Prettier
 ```
 
