@@ -35,7 +35,7 @@ export function HandSignTile({ sign, width, selected, onPress }: HandSignTilePro
           : raised(edge, depth.sm, ring),
       ]}
     >
-      <SignImage image={sign.image} size={width - tilePadding * 2} compact />
+      <SignImage image={sign.images[0]} size={width - tilePadding * 2} compact />
       <AppText variant="subtitle" color={selected ? 'accent' : 'text'} align="center">
         {sign.label}
       </AppText>

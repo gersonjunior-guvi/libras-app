@@ -24,7 +24,7 @@ function letterFrames(letter: (typeof letters)[number]): SignImage[] {
   const slug = `letter-${letter.label.toLowerCase()}`;
   const frame = (suffix: string): SignImage => ({
     url: `https://placeholder.invalid/hand-signs/${slug}${suffix}.png`,
-    alt: letter.image.alt,
+    alt: letter.images[0].alt,
   });
   if (!lettersWithMovement.has(letter.label)) return [frame('')];
   return [frame(''), frame('-2')];
