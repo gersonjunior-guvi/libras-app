@@ -1,5 +1,5 @@
 import { Redirect, router } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { colors, radius, sizes, spacing } from '@/shared/theme';
 import { AppText, BottomSheet, Button, IconButton, SignImage } from '@/shared/ui';
@@ -11,6 +11,11 @@ type HandSignSheetProps = {
 };
 
 const kickers = { letter: 'Datilologia', number: 'Número' } as const;
+
+// BottomSheet's horizontal padding, which the frames have to fit inside.
+const sheetPadding = spacing['3xl'];
+const imageAreaPadding = spacing.md;
+const frameGap = spacing.xs;
 
 // Rendered as a transparent-modal route instead of a React Native Modal: on Android the Modal
 // window stopped short of the system navigation bar, leaving the sheet floating above it.
@@ -36,7 +41,14 @@ function close() {
   router.back();
 }
 
+// A sign in parts shows its pictures side by side, in order, shrunk only when they would not
+// fit the sheet's width.
 function SheetContent({ sign }: { sign: HandSign }) {
+  const { width } = useWindowDimensions();
+  const count = sign.images.length;
+  const available = width - sheetPadding * 2 - imageAreaPadding * 2 - frameGap * (count - 1);
+  const frameSize = Math.min(sizes.handSignFrame, available / count);
+
   return (
     <BottomSheet>
       <View style={styles.titleRow}>
@@ -51,7 +63,9 @@ function SheetContent({ sign }: { sign: HandSign }) {
         <IconButton icon="close" accessibilityLabel="Fechar" onPress={close} look="filled" />
       </View>
       <View style={styles.imageArea}>
-        <SignImage image={sign.image} size={sizes.handSignFrame} />
+        {sign.images.map((image, index) => (
+          <SignImage key={index} image={image} size={frameSize} />
+        ))}
       </View>
       <AppText variant="body" color="textMuted">
         {sign.description}
@@ -75,8 +89,11 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   imageArea: {
-    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: frameGap,
     paddingVertical: spacing.md,
+    paddingHorizontal: imageAreaPadding,
     borderRadius: radius['2xl'],
     backgroundColor: colors.accentSoft,
   },
