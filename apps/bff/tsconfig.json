@@ -2,7 +2,10 @@
   "extends": "@libras/tsconfig/base.json",
   "compilerOptions": {
     // TypeScript 6 no longer includes every @types package by default.
-    "types": ["node"]
+    "types": ["node"],
+    // Repeats the base on purpose: the Vercel build type-checks with its own setup, and
+    // without strict the Result narrowing (result.ok ? … : result.error) does not compile.
+    "strict": true
   },
   "include": ["src", "scripts", "vitest.config.ts", "vitest.integration.config.ts"]
 }

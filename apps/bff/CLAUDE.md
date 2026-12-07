@@ -19,7 +19,7 @@ src/
     application/      # Clock
     infrastructure/   # db, plugin de auth, error handler, env
   container.ts        # Composition root manual
-  main.ts
+  server.ts           # Ponto de entrada (nome que a Vercel detecta)
 ```
 
 ## Regras de arquitetura
@@ -132,7 +132,7 @@ src/
 
 - Variáveis de ambiente validadas com Zod em `shared/infrastructure/env.ts` na inicialização. A aplicação não sobe com env inválido.
 - `SUPABASE_URL` dá origem ao JWKS, ao `iss` esperado e à API administrativa do Auth. `SUPABASE_SECRET_KEY` (`sb\_secret\_…`) é usada só na API administrativa (ex.: excluir conta).
-- O servidor escuta em `0.0.0.0` e na porta de `process.env.PORT` (exigência do Cloud Run).
+- O servidor escuta em `0.0.0.0` e na porta de `process.env.PORT` (a Vercel informa a porta por `PORT`). O ponto de entrada é `src/server.ts`: a Vercel só detecta `src/server.*`, `src/index.*` ou `src/app.*`, então ele não pode ser renomeado.
 - Nenhum estado em memória que precise sobreviver entre requisições, exceto cache de currículo invalidado por `content\_version`.
 
 ## Testes

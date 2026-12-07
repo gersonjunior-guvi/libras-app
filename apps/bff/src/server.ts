@@ -15,7 +15,7 @@ const app = buildApp(container, {
 });
 app.addHook('onClose', () => database.close());
 
-// Cloud Run sends SIGTERM before stopping an instance; closing lets in-flight requests finish.
+// The host sends SIGTERM before stopping an instance; closing lets in-flight requests finish.
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   process.once(signal, () => void app.close());
 }

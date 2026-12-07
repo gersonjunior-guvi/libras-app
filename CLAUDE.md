@@ -80,7 +80,7 @@ Fonte única de verdade dos dados trocados entre app e BFF.
 - Imagens de sinais ficam no bucket público `signs` do Supabase Storage (até 1 MB, WebP/PNG/JPEG, limites do próprio bucket). O CMS envia cada imagem direto ao Storage por uma URL assinada que o BFF cria com a chave secreta, sempre num caminho novo (`cms/<id>.<ext>`): um arquivo em uso nunca é sobrescrito, e o sinal só passa a mostrar a imagem nova quando é salvo. `image_paths` guarda as URLs públicas.
 - Operadores do CMS ficam em `app.admins` (`user\_id` do Supabase Auth, `email`, `name`, `active`). Um operador é desativado, nunca apagado. Contas de operador e de aluno são **separadas**: o mesmo projeto Supabase Auth guarda as duas, mas uma conta de operador é criada só pelo BFF, com `app\_metadata.role = 'admin'` (que só a chave secreta grava), e nunca serve como aluno. Como cada e-mail só existe uma vez no Supabase, o operador usa um e-mail diferente do da sua conta de aluno (um alias como `nome+cms@gmail.com` serve).
 - Conquistas desbloqueadas ficam em `app.user\_achievements` (`user\_id`, `achievement\_id`, `unlocked\_at`). O `achievement\_id` não tem chave estrangeira: o catálogo é código do BFF. Por isso um id de conquista nunca é renomeado nem reaproveitado.
-- A chave secreta do Supabase existe **apenas no BFF** (env do Cloud Run e `.env` local, fora do git). Ela nunca vai para o app, para variáveis `EXPO\_PUBLIC\_\*` nem para o repositório.
+- A chave secreta do Supabase existe **apenas no BFF** (variáveis de ambiente do projeto do BFF na Vercel e `.env` local, fora do git). Ela nunca vai para o app, para variáveis `EXPO\_PUBLIC\_\*` nem para o repositório.
 
 ## Convenções gerais
 

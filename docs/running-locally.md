@@ -58,7 +58,7 @@ DATABASE_URL=postgresql://postgres.<project-ref>:<senha>@<regiao>.pooler.supabas
 SUPABASE_URL=https://<project-ref>.supabase.co
 SUPABASE_SECRET_KEY=sb_secret_<chave>
 
-# Só para `pnpm --filter bff dev:token`. Nunca configure no Cloud Run.
+# Só para `pnpm --filter bff dev:token`. Nunca configure na Vercel.
 SUPABASE_PUBLISHABLE_KEY=sb_publishable_<chave>
 DEV_USER_EMAIL=<email-do-usuario-de-teste>
 DEV_USER_PASSWORD=<senha-do-usuario-de-teste>
