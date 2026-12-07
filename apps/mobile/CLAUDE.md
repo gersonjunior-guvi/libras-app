@@ -111,7 +111,7 @@ Na home, os módulos ficam numa estrada vertical (`ModuleRoad` → `ModuleStatio
 * Sempre use `expo-image` com `cachePolicy="memory-disk"`. Nunca use o `Image` do React Native.
 * Toda imagem de sinal tem `accessibilityLabel` a partir do campo `alt`.
 * Imagens do alfabeto manual e dos números são embarcadas no app, em `assets/images/hand-signs/` (`letter-a.webp`, `number-1.webp`), importadas em `features/alphabet/content/handSigns.ts` e passadas ao `SignImage` como `BundledSignImage` (`source` + `alt`). Um sinal ainda sem imagem mostra o placeholder.
-* A grade do alfabeto mostra todos os sinais de uma vez, e cada imagem é descompactada no tamanho do arquivo, não no do quadro. Por isso os quadros usam miniaturas de 256 px da primeira imagem (`assets/images/hand-signs/thumbnails/`, mesmo nome de arquivo, campo `thumbnail` do `HandSign`). Um sinal novo embarcado precisa da imagem e da miniatura. As demais vêm do Supabase Storage.
+* A grade do alfabeto mostra todos os sinais de uma vez, e cada imagem é descompactada no tamanho do arquivo, não no do quadro. Por isso as imagens embarcadas têm 512 px (o maior quadro que as mostra tem 140 pt, uns 420 px numa tela 3x), e os quadros da grade usam miniaturas de 256 px da primeira imagem (`assets/images/hand-signs/thumbnails/`, mesmo nome de arquivo, campo `thumbnail` do `HandSign`). Um sinal novo embarcado precisa da imagem e da miniatura. As demais vêm do Supabase Storage.
 
 ## Acessibilidade
 
