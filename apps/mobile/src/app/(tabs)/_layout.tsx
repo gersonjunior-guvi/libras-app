@@ -4,7 +4,7 @@ import { colors } from '@/shared/theme';
 import { Icon, type IconName } from '@/shared/ui';
 
 function TabIcon({ name, focused }: { name: IconName; focused: boolean }) {
-  return <Icon name={name} size="lg" color={focused ? 'accent' : 'textSubtle'} />;
+  return <Icon name={name} size="lg" color={focused ? 'action' : 'textSubtle'} />;
 }
 
 export default function TabsLayout() {
@@ -12,7 +12,7 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: colors.accent,
+        tabBarActiveTintColor: colors.action,
         tabBarInactiveTintColor: colors.textSubtle,
       }}
     >

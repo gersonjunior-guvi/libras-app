@@ -39,7 +39,7 @@ export function Switch({
       style={styles.touchArea}
     >
       <View
-        style={[styles.track, { backgroundColor: value ? colors.success : colors.disabledEdge }]}
+        style={[styles.track, { backgroundColor: value ? colors.action : colors.borderStrong }]}
       >
         <Animated.View style={[styles.thumb, thumbStyle]} />
       </View>
@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
     width: sizes.switchThumb,
     height: sizes.switchThumb,
     borderRadius: radius.pill,
-    backgroundColor: colors.surface,
-    ...raised(colors.border, depth.pressed),
+    backgroundColor: colors.onColor,
+    ...raised(colors.edge, depth.pressed),
   },
 });

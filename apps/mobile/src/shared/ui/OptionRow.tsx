@@ -17,14 +17,7 @@ type OptionRowProps = {
 };
 
 // A single choice in a list, like the level or the daily goal in the onboarding.
-export function OptionRow({
-  title,
-  description,
-  selected,
-  onPress,
-  leading,
-  tag,
-}: OptionRowProps) {
+export function OptionRow({ title, description, selected, onPress, leading, tag }: OptionRowProps) {
   const foreground = selected ? 'onColor' : 'textSubtle';
 
   return (
@@ -38,7 +31,7 @@ export function OptionRow({
         <View
           style={[
             styles.leading,
-            { backgroundColor: selected ? colors.accent : colors.borderSubtle },
+            { backgroundColor: selected ? colors.accentDark : colors.surfaceSubtle },
           ]}
         >
           {'icon' in leading ? (
@@ -50,7 +43,7 @@ export function OptionRow({
           )}
         </View>
         <View style={styles.text}>
-          <AppText variant="subtitle" color={selected ? 'accent' : 'text'}>
+          <AppText variant="subtitle" color={selected ? 'accentText' : 'text'}>
             {title}
           </AppText>
           <AppText variant="caption">{description}</AppText>
@@ -58,10 +51,10 @@ export function OptionRow({
             <View
               style={[
                 styles.tag,
-                { backgroundColor: selected ? colors.surface : colors.surfaceSubtle },
+                { backgroundColor: selected ? colors.background : colors.surfaceSubtle },
               ]}
             >
-              <AppText variant="label" color={selected ? 'accent' : 'textSubtle'}>
+              <AppText variant="label" color={selected ? 'accentText' : 'textSubtle'}>
                 {tag}
               </AppText>
             </View>

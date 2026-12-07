@@ -31,8 +31,8 @@ const looks: Record<LessonStatus, NodeLook> = {
     background: colors.success,
     edge: colors.successDark,
     icon: 'check',
-    iconColor: 'onColor',
-    kickerColor: 'successText',
+    iconColor: 'onBright',
+    kickerColor: 'success',
     titleColor: 'text',
   },
   available: {
@@ -40,7 +40,7 @@ const looks: Record<LessonStatus, NodeLook> = {
     edge: colors.accentDark,
     icon: 'play',
     iconColor: 'onColor',
-    kickerColor: 'accentDark',
+    kickerColor: 'accentText',
     titleColor: 'text',
   },
   locked: {
@@ -168,6 +168,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     borderRadius: radius.md,
     backgroundColor: colors.surface,
-    ...raised(trailColors.labelEdge, depth.xs),
+    ...raised(colors.edge, depth.xs),
   },
 });

@@ -15,7 +15,7 @@ export { OptionRow } from './OptionRow';
 export { Pill, type PillTone } from './Pill';
 export { ProgressBar } from './ProgressBar';
 export { PulseRing } from './PulseRing';
-export { Cloud, Flower, Hill, Lake, SkyGradient, Tree, type FlowerColor } from './SceneryShapes';
+export { Flower, Hill, Lake, SkyGradient, Stars, Tree, type FlowerColor } from './SceneryShapes';
 export { Screen } from './Screen';
 export { ScreenTitle } from './ScreenTitle';
 export { SegmentBar } from './SegmentBar';

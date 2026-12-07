@@ -30,7 +30,6 @@ export function AchievementsSection() {
           <Pill
             label={`${unlocked} de ${achievements.length}`}
             icon="trophy"
-            tone="warning"
             accessibilityLabel={`${unlocked} de ${achievements.length} conquistas desbloqueadas`}
           />
         )}

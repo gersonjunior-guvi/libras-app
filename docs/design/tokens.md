@@ -4,64 +4,44 @@ Fonte: projeto Claude Design **Libras App v2** (`Libras App v2.dc.html`), design
 
 Implementação: `apps/mobile/src/shared/theme` (`tokens.ts`, `typography.ts`, `elevation.ts`, `fonts.ts`).
 
-## Como o design define o tema
+## Origem
 
-O `styles.css` do Nocturne descreve um tema **escuro** (fundo `#161826`, accent lilás `#9184d9`). O protótipo do app não usa esse tema: ao renderizar, o script de `Libras App v2.dc.html` sobrescreve as variáveis CSS para um tema **claro**:
-
-| Variável CSS       | Nocturne (styles.css) | Valor efetivo no app |
-| ------------------ | --------------------- | -------------------- |
-| `--color-accent`   | `#9184d9`             | `#1c8ed6`            |
-| `--color-bg`       | `#161826`             | `#f2f9fd`            |
-| `--color-surface`  | `#232532`             | `#ffffff`            |
-| `--color-text`     | `#e9e9ed`             | `#10242e`            |
-| `--color-divider`  | `#e9e9ed` a 16%       | `#e2ecf2`            |
-
-As demais cores estão literais no HTML e na paleta do script (`green`, `red`, `orange`, `turq`, `ink`, `muted`, `line`, `paper`). Os tokens abaixo são os valores **efetivamente renderizados**. Do Nocturne vêm a família tipográfica, a escala de títulos e a estrutura de raios e sombras.
-
-`_ds_bundle.js` não exporta nenhum componente (`"components": []`). Os componentes foram identificados pelos padrões repetidos no HTML.
+Tipografia, espaçamentos, raios e relevo vêm do protótipo do Claude Design. As **cores** não: elas seguem a "Direção de cores do app de Libras", aprovada em dezembro de 2026, que trocou o tema claro do protótipo por um tema escuro único (não há tema claro). Nas seções abaixo, exemplos com cores do protótipo são só referência de forma.
 
 ## Cores
 
-### Base
+As ilustrações dos sinais são traço preto sobre branco sólido. Por isso **o branco é da mão**: só a placa atrás de um sinal é branca, e ela é o ponto mais claro da tela. Cada cor tem um único papel:
 
-| Token            | Valor     | Uso no design                                   |
-| ---------------- | --------- | ----------------------------------------------- |
-| `background`     | `#F2F9FD` | Fundo do app                                    |
-| `surface`        | `#FFFFFF` | Cards, botão secundário, barra de abas          |
-| `surfaceSubtle`  | `#F1F6F9` | Campo de busca, tags neutras, botão "Alterar"   |
-| `border`         | `#E2ECF2` | Borda inferior (sombra sólida), trilho do progresso |
-| `borderSubtle`   | `#EEF4F8` | Anel de 1px dos cards, divisores de lista       |
-| `text`           | `#10242E` | Texto principal (ink)                           |
-| `textBody`       | `#33586A` | Texto corrido (dica do sinal, itens de resumo)  |
-| `textMuted`      | `#5C7B8A` | Descrições e legendas                           |
-| `textSubtle`     | `#6B8695` | Kickers ("PASSO 2 DE 3"), abas inativas, ícone fechar |
-| `onColor`        | `#FFFFFF` | Texto sobre cor sólida                          |
+| Cor                  | Papel                                                                     | Tokens                                              |
+| -------------------- | ------------------------------------------------------------------------- | --------------------------------------------------- |
+| Branco `#FFFFFF`     | Placa do sinal. Fora dela, só em texto e ícone                            | `plate`, `text`, `onColor`                          |
+| Turquesa `#1FAFB0`   | Toque aqui: botão principal, links, aba ativa, campo em foco, toggle ligado | `action`, `actionDark`                            |
+| Azul `#2284C0`       | Você está aqui: lição atual, opção escolhida, progresso, XP               | `accent`, `accentDark`, `accentText`, `accentSoft`  |
+| Verde `#7ED046`      | Certo e concluído                                                         | `success`, `successDark`, `successSoft`             |
+| Vermelho `#FF6B6B`   | Errado e ações destrutivas                                                | `danger`, `dangerDark`, `dangerText`, `dangerSoft`  |
+| Amarelo `#FFC83D`    | Só a sequência de dias e o recorde                                        | `warning`, `warningDark`                            |
 
-### Papéis (cada um com sólido, escuro, suave e borda do suave)
+### Superfícies e texto
 
-| Papel     | Sólido    | Escuro    | Suave     | Borda do suave | Uso                                           |
-| --------- | --------- | --------- | --------- | -------------- | --------------------------------------------- |
-| `accent`  | `#1C8ED6` | `#1672AA` | `#E6F3FC` | `#C8E3F7`      | Marca, seleção, XP, aba ativa                 |
-| `success` | `#58CC02` | `#47A302` | `#EEF9E0` | `#D7EFBA`      | CTA principal, acerto, progresso, toggle ligado |
-| `danger`  | `#E6394A` | `#B32B39` | `#FDECEE` | `#FDD9DD`      | Erro, "Sair da conta"                         |
-| `warning` | `#FF9600` | `#CC7800` | `#FFF3E0` | `#FFE4C2`      | Streak (sequência)                            |
-| `info`    | `#14BFBA` | `#0F9A96` | `#E4F7F6` | —              | Meta do dia, tag de movimento, gradientes     |
+| Token                          | Valor     | Uso                                                  |
+| ------------------------------ | --------- | ---------------------------------------------------- |
+| `background`                   | `#162930` | Fundo do app                                         |
+| `surface`                      | `#1E3842` | Cards, cabeçalhos, barra de abas                     |
+| `surfaceSubtle`, `track`, `disabled`, `lockedSurface` | `#284854` | Trilhos de progresso, desabilitado, bloqueado |
+| `edge`                         | `#0D1C22` | Relevo (sombra sólida) sob cards                     |
+| `border` / `borderStrong`      | `#3A5C69` / `#5F8796` | Divisores / contorno de campos e do botão secundário |
+| `text`, `textBody`, `textMuted` | `#FFFFFF`, `#C3D5DC`, `#9DB6C0` | Título, texto corrido, legenda  |
 
-* `accentDark` é a mistura `color-mix(accent 74%, #06212e)` calculada para hex.
-* `successLight` `#8AD83F` é o fim do gradiente da barra de meta diária.
+### Regras de contraste
 
-### Estados e utilitários
+* Sobre turquesa, verde, vermelho e amarelo, texto e ícone usam `onBright` (escuro). Branco sobre turquesa dá só 2,7:1.
+* Sobre `accent`, branco só em ícone ou texto a partir de 19 pt (4,1:1). Texto menor vai sobre `accentDark`.
+* Texto azul ou vermelho sobre fundo escuro usa `accentText` e `dangerText`, nunca `accent` e `danger`.
+* Certo e errado nunca dependem só da cor: sempre há ícone ou texto junto.
 
-| Token           | Valor                    | Uso                                          |
-| --------------- | ------------------------ | -------------------------------------------- |
-| `disabled`      | `#EEF4F8`                | Fundo do botão desabilitado                  |
-| `disabledEdge`  | `#DFE9EF`                | Borda inferior do desabilitado, toggle desligado |
-| `disabledText`  | `#6B8695`                | Texto do desabilitado                        |
-| `track`         | `#E2ECF2`                | Trilho de barras de progresso                |
-| `locked`        | `#D3E0E8`                | Borda de nó bloqueado da trilha              |
-| `lockedSurface` | `#E8F0F5`                | Fundo de nó bloqueado da trilha              |
-| `overlay`       | `rgba(16, 36, 46, 0.35)` | Fundo atrás de bottom sheets                 |
-| `shadow`        | `#06212E`                | Base escura usada nas misturas de sombra     |
+### Exceção: card "Continuar onde parou"
+
+O card de destaque da home mantém, por decisão de produto, o visual original: degradê `#1C8ED6 → #14BFBA` (`gradients`) e botão branco com texto azul (`inverse`, `inverseEdge`, `inverseText`). Não o alinhe à paleta.
 
 ## Tipografia
 

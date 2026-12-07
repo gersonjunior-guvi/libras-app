@@ -46,7 +46,7 @@ export function DeleteAccountLink() {
       />
       {failed && (
         <View accessibilityRole="alert" accessibilityLiveRegion="polite">
-          <AppText variant="caption" color="danger" align="center">
+          <AppText variant="caption" color="dangerText" align="center">
             Não foi possível excluir a conta. Verifique sua conexão e tente de novo.
           </AppText>
         </View>

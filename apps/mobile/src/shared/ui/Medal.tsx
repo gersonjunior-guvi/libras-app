@@ -4,7 +4,7 @@ import { colors, depth, radius, sizes, trailColors, type ColorToken } from '@/sh
 
 import { Icon, type IconName } from './Icon';
 
-export type MedalTone = 'success' | 'accent' | 'warning' | 'info' | 'locked';
+export type MedalTone = 'success' | 'accent' | 'warning' | 'locked';
 export type MedalSize = 'sm' | 'md' | 'lg' | 'xl';
 
 type MedalProps = {
@@ -18,10 +18,9 @@ type MedalProps = {
 };
 
 const tones: Record<MedalTone, { background: string; edge: string; icon: ColorToken }> = {
-  success: { background: colors.success, edge: colors.successDark, icon: 'onColor' },
+  success: { background: colors.success, edge: colors.successDark, icon: 'onBright' },
   accent: { background: colors.accent, edge: colors.accentDark, icon: 'onColor' },
-  warning: { background: colors.warning, edge: colors.warningDark, icon: 'onColor' },
-  info: { background: colors.info, edge: colors.infoDark, icon: 'onColor' },
+  warning: { background: colors.warning, edge: colors.warningDark, icon: 'onBright' },
   locked: {
     background: trailColors.lockedNode,
     edge: trailColors.lockedNodeEdge,

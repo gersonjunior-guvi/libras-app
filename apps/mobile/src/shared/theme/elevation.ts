@@ -6,10 +6,15 @@ type Depth = (typeof depth)[keyof typeof depth];
 
 /**
  * The design's raised look: a solid shadow offset straight down plus an optional
- * hairline ring. `boxShadow` is used instead of `elevation`/`shadow*` because only it
+ * ring, a hairline by default. `boxShadow` is used instead of `elevation`/`shadow*` because only it
  * renders an unblurred, colored offset identically on Android and iOS.
  */
-export function raised(edgeColor: string, size: Depth, ringColor?: string): ViewStyle {
+export function raised(
+  edgeColor: string,
+  size: Depth,
+  ringColor?: string,
+  ringWidth: number = borderWidth.hairline,
+): ViewStyle {
   const edge: BoxShadowValue = { offsetX: 0, offsetY: size, blurRadius: 0, color: edgeColor };
   if (!ringColor) return { boxShadow: [edge] };
 
@@ -17,7 +22,7 @@ export function raised(edgeColor: string, size: Depth, ringColor?: string): View
     offsetX: 0,
     offsetY: 0,
     blurRadius: 0,
-    spreadDistance: borderWidth.hairline,
+    spreadDistance: ringWidth,
     color: ringColor,
   };
   return { boxShadow: [edge, ring] };

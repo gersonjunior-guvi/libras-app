@@ -5,7 +5,7 @@ import { colors, radius, spacing, type ColorToken } from '@/shared/theme';
 import { AppText } from './AppText';
 import { Icon, type IconName } from './Icon';
 
-export type PillTone = 'accent' | 'success' | 'warning' | 'info' | 'neutral';
+export type PillTone = 'accent' | 'warning' | 'neutral';
 
 type PillProps = {
   label: string;
@@ -15,10 +15,8 @@ type PillProps = {
 };
 
 const tones: Record<PillTone, { background: ColorToken; text: ColorToken; icon: ColorToken }> = {
-  accent: { background: 'accentSoft', text: 'accent', icon: 'accent' },
-  success: { background: 'successSoft', text: 'successDark', icon: 'successDark' },
-  warning: { background: 'warningSoft', text: 'warningDark', icon: 'warning' },
-  info: { background: 'infoSoft', text: 'infoDark', icon: 'infoDark' },
+  accent: { background: 'accentSoft', text: 'accentText', icon: 'accentText' },
+  warning: { background: 'surfaceSubtle', text: 'warning', icon: 'warning' },
   neutral: { background: 'surfaceSubtle', text: 'textMuted', icon: 'textMuted' },
 };
 

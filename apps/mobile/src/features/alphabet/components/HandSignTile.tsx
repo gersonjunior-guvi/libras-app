@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet } from 'react-native';
 
-import { colors, depth, pressedOffset, radius, raised, spacing } from '@/shared/theme';
+import { borderWidth, colors, depth, pressedOffset, radius, raised, spacing } from '@/shared/theme';
 import { AppText, SignImage } from '@/shared/ui';
 
 import type { HandSign } from '../content/handSigns';
@@ -17,8 +17,9 @@ const tilePadding = spacing.xs;
 const kindNames = { letter: 'Letra', number: 'Número' } as const;
 
 export function HandSignTile({ sign, width, selected, onPress }: HandSignTileProps) {
-  const edge = selected ? colors.accentSoftEdge : colors.border;
-  const ring = selected ? undefined : colors.borderSubtle;
+  const edge = selected ? colors.accentDark : colors.edge;
+  const ring = selected ? colors.accent : colors.borderSubtle;
+  const ringWidth = selected ? borderWidth.thick : borderWidth.hairline;
 
   return (
     <Pressable
@@ -31,12 +32,12 @@ export function HandSignTile({ sign, width, selected, onPress }: HandSignTilePro
         styles.tile,
         { width, backgroundColor: selected ? colors.accentSoft : colors.surface },
         pressed
-          ? [raised(edge, depth.pressed, ring), pressedOffset(depth.sm)]
-          : raised(edge, depth.sm, ring),
+          ? [raised(edge, depth.pressed, ring, ringWidth), pressedOffset(depth.sm)]
+          : raised(edge, depth.sm, ring, ringWidth),
       ]}
     >
       <SignImage image={sign.images[0]} size={width - tilePadding * 2} compact />
-      <AppText variant="subtitle" color={selected ? 'accent' : 'text'} align="center">
+      <AppText variant="subtitle" color={selected ? 'accentText' : 'text'} align="center">
         {sign.label}
       </AppText>
     </Pressable>

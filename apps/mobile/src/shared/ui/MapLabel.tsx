@@ -1,14 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
-import {
-  colors,
-  depth,
-  radius,
-  raised,
-  spacing,
-  trailColors,
-  type ColorToken,
-} from '@/shared/theme';
+import { colors, depth, radius, raised, spacing, type ColorToken } from '@/shared/theme';
 
 import { AppText } from './AppText';
 
@@ -21,7 +13,7 @@ type MapLabelProps = {
   centered?: boolean;
 };
 
-// The small white tag of the module map ("LIÇÃO 3"), used as a section title over the
+// The small tag of the module map ("LIÇÃO 3"), used as a section title over the
 // scenery. It sizes to its text.
 export function MapLabel({
   text,
@@ -45,7 +37,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     borderRadius: radius.md,
     backgroundColor: colors.surface,
-    ...raised(trailColors.labelEdge, depth.xs),
+    ...raised(colors.edge, depth.xs),
   },
   centered: {
     alignSelf: 'center',

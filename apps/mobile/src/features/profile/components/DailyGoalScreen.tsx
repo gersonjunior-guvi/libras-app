@@ -42,7 +42,7 @@ export function DailyGoalScreen() {
       </ScrollView>
       <View style={styles.actions}>
         {failed && (
-          <AppText variant="caption" color="danger" align="center">
+          <AppText variant="caption" color="dangerText" align="center">
             Não foi possível salvar. Verifique sua conexão e tente de novo.
           </AppText>
         )}

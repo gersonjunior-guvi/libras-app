@@ -36,7 +36,7 @@ export function AchievementRow({ achievement }: AchievementRowProps) {
             <AppText variant="caption">{progressLabel(progress)}</AppText>
           </View>
         ) : (
-          <AppText variant="caption" color="successDark">
+          <AppText variant="caption" color="success">
             {`Conquistada em ${formatUnlockDate(unlockedAt)}`}
           </AppText>
         )}

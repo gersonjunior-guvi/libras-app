@@ -42,7 +42,8 @@ export function ReminderTimeScreen() {
           presentation="inline"
           is24Hour
           locale="pt_BR"
-          accentColor={colors.accent}
+          accentColor={colors.action}
+          themeVariant="dark"
           value={toDate(time)}
           onValueChange={(_, date) =>
             setLocalTime({ hour: date.getHours(), minute: date.getMinutes() })

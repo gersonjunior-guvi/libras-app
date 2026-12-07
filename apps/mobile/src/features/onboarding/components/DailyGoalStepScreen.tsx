@@ -37,7 +37,7 @@ export function DailyGoalStepScreen() {
     >
       <DailyGoalOptions value={dailyGoal} onChange={setDailyGoal} />
       {error && (
-        <AppText variant="caption" color="danger" align="center">
+        <AppText variant="caption" color="dangerText" align="center">
           {error}
         </AppText>
       )}

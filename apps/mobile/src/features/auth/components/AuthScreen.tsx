@@ -53,7 +53,7 @@ export function AuthScreen({
         {children}
         {error && (
           <View accessibilityRole="alert" accessibilityLiveRegion="polite">
-            <AppText variant="bodyStrong" color="danger" align="center">
+            <AppText variant="bodyStrong" color="dangerText" align="center">
               {error}
             </AppText>
           </View>

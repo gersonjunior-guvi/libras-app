@@ -78,7 +78,7 @@ function StudyReader({ guide }: { guide: StudyGuide }) {
       {/* Keyed by page so each new page starts scrolled to the top. */}
       <ScrollView key={page.id} contentContainerStyle={styles.content}>
         <View style={styles.title}>
-          <AppText variant="kicker" color="accent">
+          <AppText variant="kicker" color="accentText">
             {`${guide.title} · Página ${pageIndex + 1} de ${total}`}
           </AppText>
           <AppText variant="title" accessibilityRole="header">

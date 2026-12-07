@@ -56,10 +56,10 @@ export function TrailBalloon({ center, lessonTitle, onPress }: TrailBalloonProps
     >
       <Pressable accessible={false} onPress={onPress} style={styles.balloon}>
         <View style={styles.tail} />
-        <AppText variant="callout" color="accentDark" align="center">
+        <AppText variant="callout" color="onBright" align="center">
           Começar
         </AppText>
-        <AppText variant="calloutDetail" align="center" numberOfLines={1}>
+        <AppText variant="calloutDetail" color="onBright" align="center" numberOfLines={1}>
           {lessonTitle}
         </AppText>
       </Pressable>
@@ -78,9 +78,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: spacing.md,
     borderRadius: radius.lg,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.action,
     boxShadow: [
-      { offsetX: 0, offsetY: depth.sm, blurRadius: 0, color: colors.accentSoftEdge },
+      { offsetX: 0, offsetY: depth.sm, blurRadius: 0, color: colors.actionDark },
       {
         offsetX: 0,
         offsetY: spacing.sm,
@@ -96,10 +96,8 @@ const styles = StyleSheet.create({
     bottom: -(sizes.trailBalloonTail / 2 - 1),
     width: sizes.trailBalloonTail,
     height: sizes.trailBalloonTail,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.action,
     transform: [{ rotate: '45deg' }],
-    boxShadow: [
-      { offsetX: depth.sm, offsetY: depth.sm, blurRadius: 0, color: colors.accentSoftEdge },
-    ],
+    boxShadow: [{ offsetX: depth.sm, offsetY: depth.sm, blurRadius: 0, color: colors.actionDark }],
   },
 });

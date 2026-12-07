@@ -40,9 +40,9 @@ type FieldState = 'rest' | 'focused' | 'error';
 
 // Same raised look as the cards and secondary buttons; the ring takes the state color.
 const looks: Record<FieldState, { edge: string; ring: string; icon: ColorToken }> = {
-  rest: { edge: colors.border, ring: colors.border, icon: 'textSubtle' },
-  focused: { edge: colors.accentSoftEdge, ring: colors.accent, icon: 'accent' },
-  error: { edge: colors.dangerSoftEdge, ring: colors.danger, icon: 'danger' },
+  rest: { edge: colors.borderStrong, ring: colors.borderStrong, icon: 'textSubtle' },
+  focused: { edge: colors.actionDark, ring: colors.action, icon: 'action' },
+  error: { edge: colors.dangerDark, ring: colors.danger, icon: 'dangerText' },
 };
 
 // The label stays visible above the field: a placeholder alone disappears while typing.
@@ -62,7 +62,7 @@ export function TextField({
 
   return (
     <View style={styles.container}>
-      <AppText variant="bodyStrong" color={error !== undefined ? 'danger' : 'text'}>
+      <AppText variant="bodyStrong" color={error !== undefined ? 'dangerText' : 'text'}>
         {label}
       </AppText>
       <View style={[styles.field, raised(look.edge, depth.sm, look.ring)]}>
@@ -77,7 +77,7 @@ export function TextField({
           accessibilityHint={error}
           autoCorrect={false}
           placeholderTextColor={colors.textSubtle}
-          selectionColor={colors.accent}
+          selectionColor={colors.action}
           style={[styles.input, secureTextEntry && styles.inputBeforeToggle]}
           {...inputProps}
         />
@@ -93,7 +93,7 @@ export function TextField({
         )}
       </View>
       {error !== undefined && (
-        <AppText variant="caption" color="danger">
+        <AppText variant="caption" color="dangerText">
           {error}
         </AppText>
       )}

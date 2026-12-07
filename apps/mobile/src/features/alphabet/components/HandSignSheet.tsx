@@ -53,9 +53,7 @@ function SheetContent({ sign }: { sign: HandSign }) {
     <BottomSheet>
       <View style={styles.titleRow}>
         <View>
-          <AppText variant="kicker" color="accent">
-            {kickers[sign.kind]}
-          </AppText>
+          <AppText variant="kicker">{kickers[sign.kind]}</AppText>
           <AppText variant="hero" accessibilityRole="header">
             {sign.label}
           </AppText>
@@ -95,6 +93,6 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.md,
     paddingHorizontal: imageAreaPadding,
     borderRadius: radius['2xl'],
-    backgroundColor: colors.accentSoft,
+    backgroundColor: colors.plate,
   },
 });

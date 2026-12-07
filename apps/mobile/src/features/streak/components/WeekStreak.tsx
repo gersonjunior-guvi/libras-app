@@ -12,9 +12,9 @@ type WeekStreakProps = {
 };
 
 const markColors: Record<WeekMarkState, string> = {
-  done: colors.successSoft,
+  done: colors.successDark,
   today: colors.success,
-  none: colors.borderSubtle,
+  none: colors.track,
 };
 
 export function WeekStreak({ days, today = new Date() }: WeekStreakProps) {

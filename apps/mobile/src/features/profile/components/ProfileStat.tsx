@@ -12,29 +12,26 @@ type ProfileStatProps = {
   tone: ProfileStatTone;
 };
 
-const tones: Record<ProfileStatTone, { edge: string; text: ColorToken }> = {
-  accent: { edge: colors.accentSoftEdge, text: 'accentDark' },
-  warning: { edge: colors.warningSoftEdge, text: 'warningDark' },
-  success: { edge: colors.successSoftEdge, text: 'successText' },
+const labelColors: Record<ProfileStatTone, ColorToken> = {
+  accent: 'accentText',
+  warning: 'warning',
+  success: 'success',
 };
 
-// A round medal beside the number and its label, on a white tile with the tone's chunky
-// edge. Unlike the centered StatTile, it fits two per row with long labels.
+// A round medal beside the number and its label, on a raised tile. Unlike the centered StatTile, it fits two per row with long labels.
 export function ProfileStat({ label, value, icon, tone }: ProfileStatProps) {
-  const look = tones[tone];
-
   return (
     <View
       accessible
       accessibilityLabel={`${label}: ${value}`}
-      style={[styles.tile, raised(look.edge, depth.md, look.edge)]}
+      style={[styles.tile, raised(colors.edge, depth.md)]}
     >
       <Medal icon={icon} tone={tone} size="sm" />
       <View style={styles.text}>
         <AppText variant="subtitle" numberOfLines={1}>
           {value}
         </AppText>
-        <AppText variant="statLabel" color={look.text} numberOfLines={1}>
+        <AppText variant="statLabel" color={labelColors[tone]} numberOfLines={1}>
           {label}
         </AppText>
       </View>

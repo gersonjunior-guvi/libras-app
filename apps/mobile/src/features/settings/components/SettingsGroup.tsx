@@ -37,7 +37,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     borderRadius: radius['2xl'],
     backgroundColor: colors.surface,
-    ...raised(colors.border, depth.sm, colors.borderSubtle),
+    ...raised(colors.edge, depth.sm),
   },
   divider: {
     height: borderWidth.hairline,

@@ -91,7 +91,7 @@ src/
 
 ## Tela de módulo
 
-* Segue `docs/design/trilha-modulo-spec.md` (protótipo em `trilha-modulo-referencia.html`): as lições ficam ligadas por uma estrada sobre um cenário de campo (`ModuleScreen` → `TrailMap`, em `features/home`).
+* Segue `docs/design/trilha-modulo-spec.md` (protótipo em `trilha-modulo-referencia.html`): as lições ficam ligadas por uma estrada sobre um cenário de campo à noite (`ModuleScreen` → `TrailMap`, em `features/home`).
 * A geometria é toda calculada em `components/trailMapLayout.ts` (posição dos nós, path da estrada, altura, rolagem inicial), com testes. O cenário é dado em `trailSceneryLayout.ts` e se repete a cada 4 lições, então qualquer quantidade de lições funciona. Estrada e cenário são desenhados com `react-native-svg`; as cores ficam em `trailColors` (`shared/theme`).
 * O balão "Começar" mostra o título da lição atual. Lições concluídas podem ser refeitas; bloqueadas são anunciadas como desabilitadas. O pulso do nó e a flutuação do balão desligam com "reduzir movimento" (`useReducedMotion`).
 
@@ -99,10 +99,10 @@ src/
 
 Trilhas (home), Perfil e Lição concluída seguem a linguagem visual da tela de módulo. As peças ficam em `shared/ui`:
 
-* `GameHeader` / `GameFooter`: barra branca fixa com a sombra do cabeçalho do módulo (no topo; embaixo, com o botão principal).
-* `Countryside`: fundo fixo de céu e campo (nuvens, colinas, árvores), atrás do conteúdo rolável da lição concluída. A home não usa: ela fica no fundo liso do app. Decorativo, oculto para leitores de tela. As formas avulsas (`Tree`, `Cloud`, `Hill`, `Lake`, `Flower`, `SkyGradient`) ficam em `SceneryShapes.tsx` e também desenham o cenário do mapa e a faixa do perfil.
-* `Medal`: o nó redondo com borda sólida (tons `success`, `accent`, `warning`, `info`, `locked`), usado em cartões, estatísticas e conquistas. `PulseRing` é o anel pulsante do que fazer agora.
-* `MapLabel` (etiqueta branca de seção, como "LIÇÃO 3") e `SegmentBar` (barra com uma parte por lição ou módulo).
+* `GameHeader` / `GameFooter`: barra fixa com a sombra do cabeçalho do módulo (no topo; embaixo, com o botão principal).
+* `Countryside`: fundo fixo de céu e campo à noite (estrelas, colinas, árvores), atrás do conteúdo rolável da lição concluída. A home não usa: ela fica no fundo liso do app. Decorativo, oculto para leitores de tela. As formas avulsas (`Tree`, `Stars`, `Hill`, `Lake`, `Flower`, `SkyGradient`) ficam em `SceneryShapes.tsx` e também desenham o cenário do mapa e a faixa do perfil.
+* `Medal`: o nó redondo com borda sólida (tons `success`, `accent`, `warning`, `locked`), usado em cartões, estatísticas e conquistas. `PulseRing` é o anel pulsante do que fazer agora.
+* `MapLabel` (etiqueta de seção, como "LIÇÃO 3") e `SegmentBar` (barra com uma parte por lição ou módulo).
 
 Na home, os módulos ficam numa estrada vertical (`ModuleRoad` → `ModuleStation`), verde até o módulo em andamento. As alturas das linhas variam com o texto, então os centros dos nós são medidos na tela e a estrada sai de `moduleRoadLayout.ts` (com testes).
 
@@ -123,6 +123,8 @@ O público inclui pessoas surdas:
 ## Estilo
 
 * `StyleSheet` com tokens de `shared/theme`. Nunca use cores, espaçamentos ou tamanhos de fonte literais nos componentes.
+* O app tem só tema escuro, e cada cor tem um papel: turquesa é ação, azul é onde o aluno está, verde é certo ou concluído, vermelho é errado ou destrutivo, amarelo é a sequência, e só a placa atrás de um sinal é branca. As regras de contraste ficam em `docs/design/tokens.md`.
+* O card "Continuar onde parou" (`NextLessonCard`) mantém o degradê e o botão branco originais de propósito.
 * Não adicione bibliotecas de UI externas.
 * Componentes reutilizáveis ficam em `shared/ui` e seguem as telas do Claude Design.
 

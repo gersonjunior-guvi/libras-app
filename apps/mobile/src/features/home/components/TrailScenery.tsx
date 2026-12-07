@@ -1,8 +1,8 @@
 import { G } from 'react-native-svg';
 
-import { Cloud, Flower, Hill, Lake, Tree } from '@/shared/ui';
+import { Flower, Hill, Lake, Stars, Tree } from '@/shared/ui';
 
-import { clouds, sceneryTile, sceneryX } from './trailSceneryLayout';
+import { sceneryTile, sceneryX, stars } from './trailSceneryLayout';
 
 type TrailSceneryProps = {
   width: number;
@@ -47,8 +47,8 @@ export function TrailScenery({ width, tiles }: TrailSceneryProps) {
           ))}
         </G>
       ))}
-      {clouds.map((cloud, index) => (
-        <Cloud key={index} x={sceneryX(cloud, width)} y={cloud.y} scale={cloud.scale} />
+      {stars.map((group, index) => (
+        <Stars key={index} x={sceneryX(group, width)} y={group.y} scale={group.scale} />
       ))}
     </G>
   );

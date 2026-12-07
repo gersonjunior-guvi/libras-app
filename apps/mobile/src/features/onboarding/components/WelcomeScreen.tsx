@@ -12,7 +12,7 @@ export function WelcomeScreen() {
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.body}>
         <View style={styles.hero}>
-          <Icon name="hand" size="xl" color="accent" />
+          <Icon name="hand" size="xl" color="text" />
         </View>
         <View style={styles.text}>
           <AppText variant="hero" accessibilityRole="header">
@@ -24,9 +24,9 @@ export function WelcomeScreen() {
           </AppText>
         </View>
         <View style={styles.tags}>
-          <Pill label="5 min por dia" tone="success" />
-          <Pill label="Para ouvintes" tone="accent" />
-          <Pill label="Sinais do INES" tone="warning" />
+          <Pill label="5 min por dia" />
+          <Pill label="Para ouvintes" />
+          <Pill label="Sinais do INES" />
         </View>
       </View>
       <View style={styles.actions}>

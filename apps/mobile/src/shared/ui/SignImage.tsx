@@ -46,7 +46,7 @@ function SignImageFrame({ image, size, compact }: SignImageProps) {
       ]}
     >
       {state !== 'loaded' && !compact && (
-        <AppText variant="caption" color="textMuted" align="center">
+        <AppText variant="caption" color="onPlate" align="center">
           {image.alt}
         </AppText>
       )}
@@ -70,6 +70,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     overflow: 'hidden',
     borderRadius: radius.md,
+    // Also shows through a picture with a transparent background.
+    backgroundColor: colors.plate,
   },
   placeholder: {
     padding: spacing.sm,

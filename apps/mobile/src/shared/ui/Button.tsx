@@ -14,10 +14,8 @@ import {
 
 import { AppText } from './AppText';
 
-// `danger` is the outlined "sign out" button; `dangerSolid` is the filled one of a wrong-answer verdict.
-// `inverse` is the white button over a colored or gradient card.
-export type ButtonVariant =
-  'primary' | 'secondary' | 'inverse' | 'danger' | 'dangerSolid' | 'ghost';
+// `danger` is the outlined "sign out" button. `inverse` is the white button of the next lesson card.
+export type ButtonVariant = 'primary' | 'secondary' | 'inverse' | 'danger' | 'ghost';
 
 type ButtonProps = {
   label: string;
@@ -37,45 +35,38 @@ type Appearance = {
 
 const appearances: Record<ButtonVariant | 'disabled', Appearance> = {
   primary: {
-    container: { height: sizes.buttonLg, backgroundColor: colors.success },
-    rest: raised(colors.successDark, depth.lg),
-    pressed: { ...raised(colors.successDark, depth.pressed), ...pressedOffset(depth.lg) },
+    container: { height: sizes.buttonLg, backgroundColor: colors.action },
+    rest: raised(colors.actionDark, depth.lg),
+    pressed: { ...raised(colors.actionDark, depth.pressed), ...pressedOffset(depth.lg) },
     text: 'button',
-    textColor: 'onColor',
+    textColor: 'onBright',
   },
   secondary: {
     container: { height: sizes.buttonMd, backgroundColor: colors.surface },
-    rest: raised(colors.border, depth.md, colors.border),
+    rest: raised(colors.borderStrong, depth.md, colors.borderStrong),
     pressed: {
-      ...raised(colors.border, depth.pressed, colors.border),
+      ...raised(colors.borderStrong, depth.pressed, colors.borderStrong),
       ...pressedOffset(depth.md),
     },
     text: 'buttonSmall',
-    textColor: 'accent',
+    textColor: 'action',
   },
   inverse: {
-    container: { height: sizes.buttonLg, backgroundColor: colors.surface },
-    rest: raised(colors.accentSoftEdge, depth.lg),
-    pressed: { ...raised(colors.accentSoftEdge, depth.pressed), ...pressedOffset(depth.lg) },
+    container: { height: sizes.buttonLg, backgroundColor: colors.inverse },
+    rest: raised(colors.inverseEdge, depth.lg),
+    pressed: { ...raised(colors.inverseEdge, depth.pressed), ...pressedOffset(depth.lg) },
     text: 'button',
-    textColor: 'accent',
+    textColor: 'inverseText',
   },
   danger: {
     container: { height: sizes.buttonMd, backgroundColor: colors.surface },
-    rest: raised(colors.dangerSoftEdge, depth.md, colors.dangerSoftEdge),
+    rest: raised(colors.dangerDark, depth.md, colors.dangerDark),
     pressed: {
-      ...raised(colors.dangerSoftEdge, depth.pressed, colors.dangerSoftEdge),
+      ...raised(colors.dangerDark, depth.pressed, colors.dangerDark),
       ...pressedOffset(depth.md),
     },
     text: 'buttonSmall',
-    textColor: 'danger',
-  },
-  dangerSolid: {
-    container: { height: sizes.buttonLg, backgroundColor: colors.danger },
-    rest: raised(colors.dangerDark, depth.lg),
-    pressed: { ...raised(colors.dangerDark, depth.pressed), ...pressedOffset(depth.lg) },
-    text: 'button',
-    textColor: 'onColor',
+    textColor: 'dangerText',
   },
   ghost: {
     container: { height: sizes.minTouchTarget },
@@ -86,8 +77,8 @@ const appearances: Record<ButtonVariant | 'disabled', Appearance> = {
   },
   disabled: {
     container: { height: sizes.buttonLg, backgroundColor: colors.disabled },
-    rest: raised(colors.disabledEdge, depth.lg),
-    pressed: raised(colors.disabledEdge, depth.lg),
+    rest: raised(colors.edge, depth.lg),
+    pressed: raised(colors.edge, depth.lg),
     text: 'button',
     textColor: 'disabledText',
   },

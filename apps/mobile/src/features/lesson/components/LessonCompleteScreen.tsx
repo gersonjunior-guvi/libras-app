@@ -79,7 +79,7 @@ export function LessonCompleteScreen() {
         <ScrollView contentContainerStyle={styles.content}>
           <RewardBurst />
           <View style={styles.headline}>
-            <MapLabel text="Lição concluída" color="successText" header centered />
+            <MapLabel text="Lição concluída" color="success" header centered />
             {status === 'submitting' && <Saving />}
             {status === 'completed' && result && <EarnedXp xp={result.xpEarned} />}
           </View>
@@ -98,7 +98,7 @@ export function LessonCompleteScreen() {
               <UnlockedAchievementsCard achievements={result.achievementsUnlocked} />
             </Animated.View>
           )}
-          {status === 'pending' && <Notice tone="warning" message={pendingMessage} />}
+          {status === 'pending' && <Notice tone="accent" message={pendingMessage} />}
           {status === 'failed' && <Notice tone="danger" message={failedMessage} />}
           {status !== 'failed' && (
             <Animated.View entering={enter(4)}>
@@ -127,7 +127,7 @@ function Saving() {
   );
 }
 
-// The XP floats in a white balloon, like the module map's "Começar". The float stops when
+// The XP floats in a balloon, like the module map's "Começar". The float stops when
 // the system asks for reduced motion.
 function EarnedXp({ xp }: { xp: number }) {
   const reduceMotion = useReducedMotion();
@@ -155,8 +155,8 @@ function EarnedXp({ xp }: { xp: number }) {
       accessibilityLabel={`Mais ${xp} pontos de experiência`}
       style={[styles.balloon, floatStyle]}
     >
-      <AppText variant="display" color="accent" align="center">{`+${xp}`}</AppText>
-      <AppText variant="callout" color="accentDark" align="center">
+      <AppText variant="display" color="accentText" align="center">{`+${xp}`}</AppText>
+      <AppText variant="callout" color="accentText" align="center">
         pontos de experiência
       </AppText>
     </Animated.View>
@@ -225,7 +225,7 @@ function StreakDaysTile({ result }: { result: CompleteLessonResponse }) {
 }
 
 type NoticeProps = {
-  tone: 'warning' | 'danger';
+  tone: 'accent' | 'danger';
   message: { title: string; body: string };
 };
 
@@ -233,7 +233,7 @@ function Notice({ tone, message }: NoticeProps) {
   return (
     <Animated.View entering={enter(2)}>
       <Card tone={tone}>
-        <AppText variant="subtitle" color={tone === 'warning' ? 'warningDark' : 'dangerDark'}>
+        <AppText variant="subtitle" color={tone === 'accent' ? 'accentText' : 'dangerText'}>
           {message.title}
         </AppText>
         <AppText variant="body">{message.body}</AppText>
@@ -269,7 +269,7 @@ const styles = StyleSheet.create({
     borderRadius: radius['3xl'],
     backgroundColor: colors.surface,
     boxShadow: [
-      { offsetX: 0, offsetY: depth.sm, blurRadius: 0, color: colors.accentSoftEdge },
+      { offsetX: 0, offsetY: depth.sm, blurRadius: 0, color: colors.edge },
       {
         offsetX: 0,
         offsetY: spacing.sm,

@@ -11,7 +11,7 @@ import type { ExerciseProps } from './types';
 
 const signCardPadding = spacing['2xl'];
 
-// The sign is shown large, in the tonal card of the "sinal novo" screen, and the
+// The sign is shown large, on a white plate, and the
 // learner picks the word from a list.
 export function SignToWord({
   exercise,
@@ -68,8 +68,8 @@ const styles = StyleSheet.create({
   signCard: {
     padding: signCardPadding,
     borderRadius: radius['4xl'],
-    backgroundColor: colors.accentSoft,
-    ...raised(colors.accentSoftEdge, depth.md),
+    backgroundColor: colors.plate,
+    ...raised(colors.edge, depth.md),
   },
   options: {
     gap: spacing.md,

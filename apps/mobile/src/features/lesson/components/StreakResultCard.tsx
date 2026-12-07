@@ -17,11 +17,11 @@ export function StreakResultCard({ result }: StreakResultCardProps) {
   const copy = streakResultCopy(result);
 
   return (
-    <Card tone={result.streakIncreased ? 'warning' : 'default'}>
+    <Card>
       <View style={styles.header}>
         <Medal icon="streak" tone="warning" size="md" />
         <View style={styles.text}>
-          <AppText variant="subtitle" color={result.streakIncreased ? 'warningDark' : 'text'}>
+          <AppText variant="subtitle" color={result.streakIncreased ? 'warning' : 'text'}>
             {copy.title}
           </AppText>
           {copy.hint && <AppText variant="caption">{copy.hint}</AppText>}

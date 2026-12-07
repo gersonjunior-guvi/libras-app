@@ -8,7 +8,6 @@ import {
   Button,
   Icon,
   type BottomSheetTone,
-  type ButtonVariant,
   type IconName,
 } from '@/shared/ui';
 
@@ -22,11 +21,10 @@ type VerdictSheetProps = {
 type VerdictLook = {
   tone: BottomSheetTone;
   icon: IconName;
+  background: string;
   color: ColorToken;
-  detailColor: ColorToken;
   title: string;
   detail: string;
-  button: ButtonVariant;
 };
 
 // No XP here: the prototype shows "+12 XP", but XP is calculated by the BFF.
@@ -34,20 +32,18 @@ const looks: Record<Verdict, VerdictLook> = {
   correct: {
     tone: 'success',
     icon: 'check',
+    background: colors.success,
     color: 'success',
-    detailColor: 'successDark',
     title: 'Isso!',
     detail: 'Muito bem, continue assim.',
-    button: 'primary',
   },
   wrong: {
     tone: 'danger',
     icon: 'close',
-    color: 'danger',
-    detailColor: 'dangerDark',
+    background: colors.danger,
+    color: 'dangerText',
     title: 'Ainda não',
     detail: 'A resposta certa está marcada.',
-    button: 'dangerSolid',
   },
 };
 
@@ -61,17 +57,17 @@ export function VerdictSheet({ verdict, onContinue }: VerdictSheetProps) {
   return (
     <BottomSheet tone={look.tone}>
       <View style={styles.titleRow}>
-        <View style={[styles.badge, { backgroundColor: colors[look.color] }]}>
-          <Icon name={look.icon} size="md" color="onColor" />
+        <View style={[styles.badge, { backgroundColor: look.background }]}>
+          <Icon name={look.icon} size="md" color="onBright" />
         </View>
         <AppText variant="heading" color={look.color} accessibilityRole="header">
           {look.title}
         </AppText>
       </View>
-      <AppText variant="body" color={look.detailColor}>
+      <AppText variant="body" color="text">
         {look.detail}
       </AppText>
-      <Button label="Continuar" variant={look.button} onPress={onContinue} />
+      <Button label="Continuar" onPress={onContinue} />
     </BottomSheet>
   );
 }

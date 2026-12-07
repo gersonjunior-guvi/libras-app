@@ -4,7 +4,7 @@ import { trailColors } from '@/shared/theme';
 
 // The countryside of the module map (docs/design/trilha-modulo-spec.md, 3.6), drawn as
 // react-native-svg shapes. They only render inside an <Svg>, which must be hidden from
-// screen readers: the scenery is decorative. A tree or cloud at scale 1 is the biggest one
+// screen readers: the scenery is decorative. A tree at scale 1 is the biggest one
 // of the design's drawing.
 
 type SkyProps = {
@@ -59,12 +59,13 @@ export function Tree({ x, y, scale: s }: ScaledProps) {
   );
 }
 
-export function Cloud({ x, y, scale: s }: ScaledProps) {
+// A small group of stars, where the daytime drawing had a cloud.
+export function Stars({ x, y, scale: s }: ScaledProps) {
   return (
-    <G fill={trailColors.cloud} opacity={0.95}>
-      <Ellipse cx={x} cy={y} rx={30 * s} ry={11 * s} />
-      <Circle cx={x - 9 * s} cy={y - 7 * s} r={11 * s} />
-      <Circle cx={x + 8 * s} cy={y - 10 * s} r={14 * s} />
+    <G fill={trailColors.star}>
+      <Circle cx={x} cy={y} r={2.4 * s} />
+      <Circle cx={x - 26 * s} cy={y - 14 * s} r={1.6 * s} />
+      <Circle cx={x + 24 * s} cy={y - 10 * s} r={1.9 * s} />
     </G>
   );
 }

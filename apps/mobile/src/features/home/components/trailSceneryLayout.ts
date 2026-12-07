@@ -14,7 +14,7 @@ type Placed = {
 
 export type Hill = Placed & { rx: number; ry: number; inner: boolean };
 export type Tree = Placed & { scale: number };
-export type Cloud = Placed & { scale: number };
+export type Stars = Placed & { scale: number };
 export type Flower = Placed & { color: (typeof trailColors.flowers)[number] };
 export type Lake = Placed;
 
@@ -22,10 +22,10 @@ export function sceneryX({ side, inset }: Placed, width: number): number {
   return side === 'left' ? inset : width - inset;
 }
 
-const [orange, white, teal, yellow] = trailColors.flowers;
+const [orange, gray, teal, gold] = trailColors.flowers;
 
 // Drawn once, over the sky at the top of the map.
-export const clouds: readonly Cloud[] = [
+export const stars: readonly Stars[] = [
   { side: 'right', inset: 52, y: 44, scale: 1 },
   { side: 'right', inset: 154, y: 22, scale: 0.7 },
   { side: 'left', inset: 40, y: 200, scale: 0.8 },
@@ -52,9 +52,9 @@ export const sceneryTile = {
   ],
   flowers: [
     { side: 'left', inset: 22, y: 0, color: teal },
-    { side: 'left', inset: 50, y: 150, color: white },
+    { side: 'left', inset: 50, y: 150, color: gray },
     { side: 'left', inset: 18, y: 500, color: orange },
-    { side: 'right', inset: 25, y: 170, color: yellow },
+    { side: 'right', inset: 25, y: 170, color: gold },
     { side: 'right', inset: 50, y: 290, color: orange },
     { side: 'right', inset: 18, y: 440, color: orange },
   ],

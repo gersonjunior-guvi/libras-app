@@ -17,29 +17,29 @@ type StatTileProps = {
   accessibilityLabel?: string;
 };
 
-const tones: Record<StatTileTone, { edge: string; value: ColorToken; label: ColorToken }> = {
-  success: { edge: colors.successSoftEdge, value: 'successDark', label: 'successText' },
-  accent: { edge: colors.accentSoftEdge, value: 'accent', label: 'accentDark' },
-  warning: { edge: colors.warningSoftEdge, value: 'warning', label: 'warningDark' },
+const textColors: Record<StatTileTone, ColorToken> = {
+  success: 'success',
+  accent: 'accentText',
+  warning: 'warning',
 };
 
 // A round medal over a big value and a short label (accuracy, time, streak days), on a
-// white tile with the tone's chunky edge.
+// raised tile.
 export function StatTile({ value, label, tone, icon, accessibilityLabel }: StatTileProps) {
-  const look = tones[tone];
+  const textColor = textColors[tone];
 
   return (
     <View
       accessible
       accessibilityLabel={accessibilityLabel ?? `${label}: ${value}`}
-      style={[styles.tile, raised(look.edge, depth.md, look.edge)]}
+      style={[styles.tile, raised(colors.edge, depth.md)]}
     >
       <Medal icon={icon} tone={tone} size="sm" />
       <View style={styles.text}>
-        <AppText variant="headingStrong" color={look.value} align="center" numberOfLines={1}>
+        <AppText variant="headingStrong" color={textColor} align="center" numberOfLines={1}>
           {value}
         </AppText>
-        <AppText variant="statLabel" color={look.label} align="center" numberOfLines={1}>
+        <AppText variant="statLabel" color={textColor} align="center" numberOfLines={1}>
           {label}
         </AppText>
       </View>

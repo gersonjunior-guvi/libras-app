@@ -16,12 +16,11 @@ type StreakLook = {
   emphasis: ColorToken;
 };
 
-// Green when today's lesson is done (the design's daily goal), orange while the streak
-// waits for today's lesson (the design's streak color) and neutral once it is lost, with the
-// flame put out.
+// Green when today's lesson is done, yellow (the streak's color) while the streak waits for
+// today's lesson and neutral once it is lost, with the flame put out.
 const looks: Record<StreakStatus, StreakLook> = {
-  done_today: { tone: 'success', lit: true, emphasis: 'successDark' },
-  at_risk: { tone: 'warning', lit: true, emphasis: 'warningDark' },
+  done_today: { tone: 'success', lit: true, emphasis: 'success' },
+  at_risk: { tone: 'default', lit: true, emphasis: 'warning' },
   broken: { tone: 'default', lit: false, emphasis: 'textMuted' },
 };
 
@@ -66,6 +65,7 @@ export function StreakCard({ streak }: StreakCardProps) {
       </View>
       <ProgressBar
         value={streak.status === 'done_today' ? 1 : 0}
+        tone="success"
         accessibilityLabel="Lição de hoje"
       />
       <AppText variant="caption">{copy.hint}</AppText>

@@ -25,7 +25,6 @@ type ModuleStationProps = {
 type StationLook = {
   medal: MedalTone;
   icon: IconName;
-  edge: string;
   kickerColor: ColorToken;
   titleColor: ColorToken;
 };
@@ -35,21 +34,18 @@ const looks: Record<UnitStatus, StationLook> = {
   completed: {
     medal: 'success',
     icon: 'check',
-    edge: colors.successSoftEdge,
-    kickerColor: 'successText',
+    kickerColor: 'success',
     titleColor: 'text',
   },
   current: {
     medal: 'accent',
     icon: 'play',
-    edge: colors.accentSoftEdge,
-    kickerColor: 'accentDark',
+    kickerColor: 'accentText',
     titleColor: 'text',
   },
   locked: {
     medal: 'locked',
     icon: 'locked',
-    edge: colors.border,
     kickerColor: 'textMuted',
     titleColor: 'lockedText',
   },
@@ -84,8 +80,8 @@ export function ModuleStation({ unit, index, onPress }: ModuleStationProps) {
       style={[
         styles.card,
         pressed
-          ? [raised(look.edge, depth.pressed), pressedOffset(depth.md)]
-          : raised(look.edge, depth.md),
+          ? [raised(colors.edge, depth.pressed), pressedOffset(depth.md)]
+          : raised(colors.edge, depth.md),
       ]}
     >
       <View style={styles.node}>

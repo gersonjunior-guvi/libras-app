@@ -11,7 +11,7 @@ type TrailSegmentsProps = {
 
 const segmentColors: Record<UnitStatus, string> = {
   completed: colors.success,
-  current: colors.accentLight,
+  current: colors.accent,
   locked: colors.track,
 };
 

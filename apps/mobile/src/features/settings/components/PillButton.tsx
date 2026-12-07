@@ -15,7 +15,7 @@ const tones: Record<
   NonNullable<PillButtonProps['tone']>,
   { background: ColorToken; pressed: ColorToken; text: ColorToken }
 > = {
-  accent: { background: 'accentSoft', pressed: 'accentSoftEdge', text: 'accent' },
+  accent: { background: 'background', pressed: 'edge', text: 'action' },
   neutral: { background: 'surfaceSubtle', pressed: 'border', text: 'textBody' },
 };
 

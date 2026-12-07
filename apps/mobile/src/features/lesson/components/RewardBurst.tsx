@@ -15,10 +15,10 @@ type Piece = {
 
 const pieces: readonly Piece[] = [
   { x: 0.175, y: 0.29, color: 'warning', angle: 56 },
-  { x: 0.84, y: 0.32, color: 'info', angle: -51 },
+  { x: 0.84, y: 0.32, color: 'action', angle: -51 },
   { x: 0.13, y: 0.53, color: 'danger', angle: 0 },
   { x: 0.92, y: 0.56, color: 'success', angle: 0 },
-  { x: 0.19, y: 0.63, color: 'info', angle: -42 },
+  { x: 0.19, y: 0.63, color: 'action', angle: -42 },
   { x: 0.82, y: 0.65, color: 'warning', angle: 42 },
   { x: 0.31, y: 0.24, color: 'danger' },
   { x: 0.69, y: 0.22, color: 'success' },

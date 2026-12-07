@@ -11,7 +11,7 @@ type LessonSegmentsProps = {
 
 const segmentColors: Record<LessonStatus, string> = {
   completed: colors.success,
-  available: colors.accentLight,
+  available: colors.accent,
   locked: colors.track,
 };
 

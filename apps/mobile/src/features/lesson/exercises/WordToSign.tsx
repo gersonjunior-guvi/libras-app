@@ -11,6 +11,8 @@ import type { ExerciseProps } from './types';
 
 const columns = 2;
 const cardPadding = spacing.xl;
+// Wide enough for the rings of two marked signs side by side.
+const gridGap = spacing['4xl'];
 
 // "Qual destes sinais significa BOM DIA?": a 2×2 grid of signs. The options carry no word,
 // which would give the answer away; screen readers hear each sign's alt text instead.
@@ -21,7 +23,7 @@ export function WordToSign({
   onAnswerChange,
 }: ExerciseProps<'word_to_sign'>) {
   const { width } = useWindowDimensions();
-  const cardWidth = (width - lessonGutter * 2 - spacing.md * (columns - 1)) / columns;
+  const cardWidth = (width - lessonGutter * 2 - gridGap * (columns - 1)) / columns;
   const context = { chosenId: answer?.optionId, correctId: exercise.correctOptionId, checked };
 
   return (
@@ -29,17 +31,14 @@ export function WordToSign({
       <View style={styles.prompt}>
         <AppText variant="kicker">Escolha o sinal</AppText>
         <AppText variant="heading" accessibilityRole="header">
-          Qual destes sinais significa{' '}
-          <AppText variant="heading" color="accent">
-            {exercise.word.toLocaleUpperCase('pt-BR')}
-          </AppText>
-          ?
+          {`Qual destes sinais significa ${exercise.word.toLocaleUpperCase('pt-BR')}?`}
         </AppText>
       </View>
       <View style={styles.grid}>
         {exercise.options.map((option, index) => (
           <View key={option.id} style={{ width: cardWidth }}>
             <OptionCard
+              sign
               state={optionState(option.id, context)}
               accessibilityLabel={`Opção ${index + 1}: ${option.images.map((image) => image.alt).join(', ')}`}
               disabled={checked}
@@ -67,6 +66,6 @@ const styles = StyleSheet.create({
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: spacing.md,
+    gap: gridGap,
   },
 });

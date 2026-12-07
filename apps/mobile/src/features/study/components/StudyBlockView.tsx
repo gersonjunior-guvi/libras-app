@@ -40,9 +40,9 @@ export function StudyBlockView({ block, columnWidth, fullWidth }: StudyBlockView
     case 'tip':
       return (
         <View style={styles.fullWidth}>
-          <Card tone="warning">
+          <Card tone="accent">
             <View style={styles.tipRow}>
-              <Icon name="tip" color="warning" />
+              <Icon name="tip" color="accentText" />
               <View style={styles.tipText}>
                 <AppText variant="body">{block.body}</AppText>
               </View>
@@ -75,7 +75,7 @@ function SignCard({ block, columnWidth, fullWidth }: SignCardProps) {
 
   return (
     <View style={[styles.sign, { width }]}>
-      <AppText variant="heading" color="accent" align="center">
+      <AppText variant="heading" align="center">
         {block.label}
       </AppText>
       <View style={styles.frames}>
@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     padding: signPadding,
     borderRadius: radius['2xl'],
-    backgroundColor: colors.accentSoft,
+    backgroundColor: colors.surface,
   },
   frames: {
     flexDirection: 'row',

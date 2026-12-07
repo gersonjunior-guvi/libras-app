@@ -8,8 +8,8 @@ Componentes marcados com ✅ já existem em `apps/mobile/src/shared/ui`. Os dema
 
 | Componente           | Padrão no design                                                         | Status |
 | -------------------- | ------------------------------------------------------------------------ | ------ |
-| `Button`             | Botão "press" com relevo: primário verde, secundário branco, perigo, texto ("Voltar"), desabilitado | ✅ |
-| `Card`               | Superfície branca r18 com relevo; tons accent/success/danger/warning; versão tocável para opções | ✅ |
+| `Button`             | Botão "press" com relevo: primário turquesa, secundário contornado, perigo, texto ("Voltar"), desabilitado | ✅ |
+| `Card`               | Superfície r18 com relevo; tons accent/success/danger; placa branca (`plate`) para opções que são sinais; versão tocável para opções | ✅ |
 | `ProgressBar`        | Meta diária (12pt) e segmentos da lição (10pt)                           | ✅ |
 | `Header`             | Barra da lição: fechar + segmentos de progresso + pill de XP             | ✅ |
 | `Pill`               | Chips de stat (streak, XP, meta) e tags ("5 min por dia", "mão aberta")  | ✅ |
@@ -21,7 +21,7 @@ Componentes marcados com ✅ já existem em `apps/mobile/src/shared/ui`. Os dema
 | `SignSketch`         | Esboço da mão. No app, é o `SignImage` (`expo-image` + placeholder com o alt) | ✅ `SignImage` |
 | `TabBar`             | 3 abas com ícone + rótulo (Trilhas, Alfabeto, Ajustes)                   | — Expo Router `Tabs` |
 | `BottomSheet`        | Painel inferior r24 (veredito do exercício, detalhe da letra)            | ✅ |
-| `Switch`             | Toggle 46×27, verde quando ligado                                        | ✅ |
+| `Switch`             | Toggle 46×27, turquesa quando ligado                                        | ✅ |
 | `SegmentedControl`   | Botões lado a lado (velocidade do vídeo)                                 | — fora do MVP |
 | `SettingsGroup`      | Card com linhas separadas por divisor                                    | ✅ `features/settings` |
 | `TrailNode`          | Nó circular 64pt (feito, atual, bloqueado) sobre um caminho              | — |
@@ -81,7 +81,7 @@ Corresponde a `match_pairs`.
 
 ### 9. Veredito (sobreposto aos exercícios)
 Feedback imediato após responder.
-**Componentes:** `BottomSheet` tonal (success "Isso!" ou danger "Ainda não"), ícone em círculo, título, XP ganho, explicação e `Button` "CONTINUAR" na cor do veredito.
+**Componentes:** `BottomSheet` tonal (success "Isso!" ou danger "Ainda não"), ícone em círculo, título, XP ganho, explicação e `Button` "CONTINUAR" turquesa, como toda ação.
 
 ### 10. Recompensa (lição concluída)
 Resumo da lição com XP ganho e streak.

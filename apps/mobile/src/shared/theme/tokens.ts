@@ -1,154 +1,156 @@
-// Values extracted from the Claude Design project "Libras App v2" (docs/design/tokens.md).
-// The design ships the dark Nocturne system but repaints it to a light theme at runtime,
-// so these are the values the screens actually render with.
+// Type, spacing, radii and depth come from the Claude Design project "Libras App v2". The
+// colors follow "Direção de cores do app de Libras" (docs/design/tokens.md), where each hue
+// has a single job:
+// - white is the plate behind a sign picture (the hand); elsewhere only text and icons use it
+// - turquoise is what to touch
+// - blue is where the learner is: current lesson, chosen option, progress
+// - green is correct or done, red is wrong or destructive, yellow is the streak
 
 const palette = {
   white: '#FFFFFF',
-  ink: '#10242E',
-  inkDeep: '#06212E',
 
-  blue: '#1C8ED6',
-  blueDark: '#1672AA',
-  blueSoft: '#E6F3FC',
-  blueSoftEdge: '#C8E3F7',
-  blueLight: '#9FD0F1',
+  night950: '#0D1C22',
+  night900: '#162930',
+  night800: '#1E3842',
+  night700: '#284854',
+  night600: '#3A5C69',
+  night400: '#5F8796',
+  night200: '#9DB6C0',
+  night100: '#C3D5DC',
 
-  teal: '#14BFBA',
-  tealDark: '#0F9A96',
-  tealSoft: '#E4F7F6',
+  turquoise: '#1FAFB0',
+  turquoiseDark: '#147A7C',
 
-  green: '#58CC02',
-  greenDark: '#47A302',
-  greenDeep: '#2F7A00',
-  greenLight: '#8AD83F',
-  greenSoft: '#EEF9E0',
-  greenSoftEdge: '#D7EFBA',
+  blue: '#2284C0',
+  blueDark: '#175E8A',
+  blueLight: '#8CC8EC',
+  blueSoft: '#1D4560',
 
-  red: '#E6394A',
-  redDark: '#B32B39',
-  redSoft: '#FDECEE',
-  redSoftEdge: '#FDD9DD',
+  green: '#7ED046',
+  greenDark: '#4F8F25',
+  greenSoft: '#203F2C',
 
-  orange: '#FF9600',
-  orangeDark: '#CC7800',
-  orangeSoft: '#FFF3E0',
-  orangeSoftEdge: '#FFE4C2',
+  red: '#FF6B6B',
+  redDark: '#A83C42',
+  redLight: '#FF8A8A',
+  redSoft: '#47282F',
 
-  slate700: '#33586A',
-  slate650: '#4D6A79',
-  slate600: '#5C7B8A',
-  slate500: '#6B8695',
-  slate300: '#D3E0E8',
-  slate200: '#DFE9EF',
-  slate150: '#E2ECF2',
-  slate125: '#E8F0F5',
-  slate100: '#EEF4F8',
-  slate50: '#F1F6F9',
-  sky50: '#F2F9FD',
+  yellow: '#FFC83D',
+  yellowDark: '#B88612',
 } as const;
 
 export const colors = {
-  background: palette.sky50,
-  surface: palette.white,
-  surfaceSubtle: palette.slate50,
-  border: palette.slate150,
-  borderSubtle: palette.slate100,
+  background: palette.night900,
+  surface: palette.night800,
+  surfaceSubtle: palette.night700,
+  // Solid edge under raised elements. On the dark background it is darker than what it holds.
+  edge: palette.night950,
+  borderSubtle: palette.night700,
+  border: palette.night600,
+  // Outline of fields and secondary buttons, visible enough (3:1) to show where they are.
+  borderStrong: palette.night400,
 
-  text: palette.ink,
-  textBody: palette.slate700,
-  textMuted: palette.slate600,
-  textSubtle: palette.slate500,
+  text: palette.white,
+  textBody: palette.night100,
+  textMuted: palette.night200,
+  textSubtle: palette.night200,
+  // Over blue, or over the next lesson card. Text smaller than 19 pt goes over `accentDark`.
   onColor: palette.white,
-  // Secondary text and decoration over a colored or gradient background.
+  // Over turquoise, green, red and yellow, where white is unreadable.
+  onBright: palette.night950,
+  // Secondary text and decoration over the next lesson card.
   onColorMuted: 'rgba(255, 255, 255, 0.85)',
   onColorFaint: 'rgba(255, 255, 255, 0.14)',
 
-  // Brand accent: links, selected states, XP.
+  // What to touch: main buttons, links, active tab, focused field, switch turned on.
+  action: palette.turquoise,
+  actionDark: palette.turquoiseDark,
+
+  // Where the learner is: current lesson, chosen option, progress, XP.
   accent: palette.blue,
   accentDark: palette.blueDark,
+  // Blue text and icons over dark surfaces, where `accent` is too dark to read.
+  accentText: palette.blueLight,
   accentSoft: palette.blueSoft,
-  accentSoftEdge: palette.blueSoftEdge,
-  accentLight: palette.blueLight,
 
-  // Main call to action and correct answers.
+  // Correct answers and finished lessons. Always next to an icon or text.
   success: palette.green,
   successDark: palette.greenDark,
-  // Green text on white, darker than `successDark` so small labels stay readable.
-  successText: palette.greenDeep,
-  successLight: palette.greenLight,
   successSoft: palette.greenSoft,
-  successSoftEdge: palette.greenSoftEdge,
 
+  // Wrong answers and destructive actions. Always next to an icon or text.
   danger: palette.red,
   dangerDark: palette.redDark,
+  dangerText: palette.redLight,
   dangerSoft: palette.redSoft,
-  dangerSoftEdge: palette.redSoftEdge,
 
-  // Streak.
-  warning: palette.orange,
-  warningDark: palette.orangeDark,
-  warningSoft: palette.orangeSoft,
-  warningSoftEdge: palette.orangeSoftEdge,
+  // Streak and its record, nothing else.
+  warning: palette.yellow,
+  warningDark: palette.yellowDark,
 
-  info: palette.teal,
-  infoDark: palette.tealDark,
-  infoSoft: palette.tealSoft,
+  // The plate behind a sign picture: the drawings are black lines on solid white.
+  plate: palette.white,
+  // Square shown on the plate while a picture loads or when it is missing, and its text.
+  imagePlaceholder: '#E2ECF2',
+  onPlate: '#33586A',
 
-  disabled: palette.slate100,
-  disabledEdge: palette.slate200,
-  disabledText: palette.slate500,
-  track: palette.slate150,
-  locked: palette.slate300,
-  lockedSurface: palette.slate125,
-  lockedText: palette.slate650,
+  // White button of the next lesson card.
+  inverse: palette.white,
+  inverseEdge: '#C8E3F7',
+  inverseText: '#1C8ED6',
 
-  // Gray square shown while a sign image loads or when it is missing.
-  imagePlaceholder: palette.slate150,
+  disabled: palette.night700,
+  disabledText: palette.night200,
+  track: palette.night700,
+  locked: palette.night400,
+  lockedSurface: palette.night700,
+  lockedText: palette.night100,
 
-  overlay: 'rgba(16, 36, 46, 0.35)',
-  shadow: palette.inkDeep,
+  overlay: 'rgba(5, 12, 15, 0.7)',
 } as const;
 
 export type ColorToken = keyof typeof colors;
 
-// The design's highlight gradient (accent → teal), drawn with `experimental_backgroundImage`.
-// `highlightEdge` is the same gradient, darker, for the raised edge under it.
+// The next lesson card ("Continuar onde parou") keeps its original blue → teal gradient on
+// purpose, drawn with `experimental_backgroundImage`. `highlightEdge` is the same gradient,
+// darker, for the raised edge under it.
 export const gradients = {
-  highlight: `linear-gradient(135deg, ${palette.blue}, ${palette.teal})`,
-  highlightEdge: `linear-gradient(135deg, ${palette.blueDark}, ${palette.tealDark})`,
+  highlight: 'linear-gradient(135deg, #1C8ED6, #14BFBA)',
+  highlightEdge: 'linear-gradient(135deg, #1672AA, #0F9A96)',
 } as const;
 
-// The module map ("trilha de aventura", docs/design/trilha-modulo-spec.md): the road, the
-// lesson nodes and the countryside drawn around them. Only that screen uses these.
+// The module map ("trilha de aventura", docs/design/trilha-modulo-spec.md) at night: the
+// road, the lesson nodes and the countryside around them. The scenery stays in dark teals so
+// the nodes stand out.
 export const trailColors = {
-  skyTop: '#DCF0FB',
-  meadow: '#E9F7E0',
-  meadowEnd: '#E4F4D6',
+  skyTop: palette.night900,
+  meadow: '#1A3A40',
+  meadowEnd: '#1F474C',
 
-  roadEdge: '#E2D2AB',
-  roadBed: '#FBF4E3',
-  roadDots: '#D6C398',
+  roadEdge: '#12242A',
+  roadBed: '#365965',
+  roadDots: palette.night400,
   roadDone: palette.green,
 
-  currentHalo: 'rgba(28, 142, 214, 0.2)',
-  currentRing: 'rgba(28, 142, 214, 0.55)',
-  lockedNode: '#F4F8FA',
-  lockedNodeEdge: '#C4D3DC',
-  labelEdge: '#D6E6C4',
-  balloonShadow: 'rgba(16, 36, 46, 0.1)',
-  headerShadow: 'rgba(16, 36, 46, 0.06)',
+  currentHalo: 'rgba(34, 132, 192, 0.35)',
+  currentRing: 'rgba(34, 132, 192, 0.7)',
+  lockedNode: palette.night700,
+  lockedNodeEdge: palette.night950,
+  balloonShadow: 'rgba(0, 0, 0, 0.25)',
+  headerShadow: 'rgba(0, 0, 0, 0.2)',
 
-  hill: '#D3EDB6',
-  hillInner: '#C3E5A0',
-  trunk: '#A8743A',
-  treeTop: palette.green,
-  treeShine: palette.greenLight,
-  treeShadow: '#BFE09A',
-  cloud: palette.white,
-  lake: '#A9D8F2',
-  lakeShine: '#C8E8F8',
-  stone: '#D3DDE3',
-  flowers: [palette.orange, palette.white, palette.teal, '#FFC23D'],
+  hill: '#204B51',
+  hillInner: '#235358',
+  trunk: '#142328',
+  treeTop: '#2F6E74',
+  treeShine: '#43878C',
+  treeShadow: '#173539',
+  star: palette.night400,
+  lake: '#1F5F86',
+  lakeShine: '#3C83AD',
+  stone: palette.night600,
+  // Dimmed orange, gray, teal and gold.
+  flowers: ['#A8743A', '#8FA9B3', '#2F9496', '#A08C4E'],
 } as const;
 
 export const fontFamily = {
@@ -221,6 +223,8 @@ export const depth = {
 
 export const borderWidth = {
   hairline: 1,
+  // Ring of a chosen or checked option.
+  thick: 3,
 } as const;
 
 export const sizes = {
@@ -249,6 +253,12 @@ export const sizes = {
   medalSm: 40,
   medalMd: 48,
   verdictIcon: 34,
+  // A chosen or checked sign: a gap around its white plate, the colored ring and the badge
+  // on its corner.
+  plateRingGap: 4,
+  plateRing: 5,
+  plateBadge: 32,
+  plateBadgeOffset: 8,
   // Lesson reward: the soft circle behind the check and the area the confetti spreads over.
   rewardBurst: 92,
   confettiAreaWidth: 240,

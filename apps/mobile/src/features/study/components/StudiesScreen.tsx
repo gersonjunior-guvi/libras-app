@@ -88,12 +88,12 @@ function StudyCard({ study, onPress }: { study: StudySummary; onPress: () => voi
     <Card onPress={onPress} accessibilityLabel={`${study.title}. ${study.description} ${pages}.`}>
       <View style={styles.row}>
         <View style={styles.leading}>
-          <Icon name="study" size="lg" color="accent" />
+          <Icon name="study" size="lg" color="accentText" />
         </View>
         <View style={styles.text}>
           <AppText variant="subtitle">{study.title}</AppText>
           <AppText variant="caption">{study.description}</AppText>
-          <AppText variant="label" color="accent">
+          <AppText variant="label" color="accentText">
             {pages}
           </AppText>
         </View>

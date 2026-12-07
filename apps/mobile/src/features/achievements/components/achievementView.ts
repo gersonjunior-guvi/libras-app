@@ -12,7 +12,7 @@ type CategoryLook = { icon: IconName; tone: Exclude<MedalTone, 'locked'> };
 // The medal of an unlocked achievement; a locked one is drawn gray with the same icon.
 export const categoryLooks: Record<AchievementCategory, CategoryLook> = {
   lessons: { icon: 'hand', tone: 'success' },
-  perfect: { icon: 'star', tone: 'info' },
+  perfect: { icon: 'star', tone: 'success' },
   review: { icon: 'review', tone: 'accent' },
   xp: { icon: 'xp', tone: 'accent' },
   streak: { icon: 'streak', tone: 'warning' },

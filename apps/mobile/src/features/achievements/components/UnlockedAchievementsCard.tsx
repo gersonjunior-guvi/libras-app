@@ -19,7 +19,7 @@ export function UnlockedAchievementsCard({ achievements }: UnlockedAchievementsC
 
   return (
     <Card tone="accent">
-      <AppText variant="callout" color="accentDark" accessibilityRole="header">
+      <AppText variant="callout" color="accentText" accessibilityRole="header">
         {unlockedTitle(achievements)}
       </AppText>
       {achievements.map(({ id, title, description, category }) => (

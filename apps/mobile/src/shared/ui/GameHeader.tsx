@@ -7,7 +7,7 @@ type GameHeaderProps = {
   children: ReactNode;
 };
 
-// White bar fixed at the top of the game-like screens (module map, home, profile). It is
+// Bar fixed at the top of the game-like screens (module map, home, profile). It is
 // drawn over the content below, so its shadow falls on the scenery.
 export function GameHeader({ children }: GameHeaderProps) {
   return <View style={styles.header}>{children}</View>;
@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.lg,
     backgroundColor: colors.surface,
     boxShadow: [
-      { offsetX: 0, offsetY: 1, blurRadius: 0, color: colors.border },
+      { offsetX: 0, offsetY: 1, blurRadius: 0, color: colors.edge },
       { offsetX: 0, offsetY: spacing.xs, blurRadius: spacing.xl, color: trailColors.headerShadow },
     ],
   },
@@ -37,7 +37,7 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.xl,
     backgroundColor: colors.surface,
     boxShadow: [
-      { offsetX: 0, offsetY: -1, blurRadius: 0, color: colors.border },
+      { offsetX: 0, offsetY: -1, blurRadius: 0, color: colors.edge },
       { offsetX: 0, offsetY: -spacing.xs, blurRadius: spacing.xl, color: trailColors.headerShadow },
     ],
   },

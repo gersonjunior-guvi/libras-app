@@ -9,7 +9,7 @@ type IconButtonProps = {
   icon: IconName;
   accessibilityLabel: string;
   onPress: () => void;
-  /** `filled` sits on a gray square; `raised` is a white key with the chunky edge. */
+  /** `filled` sits on a gray square; `raised` is a key with the chunky edge. */
   look?: 'plain' | 'filled' | 'raised';
   size?: ComponentProps<typeof Icon>['size'];
 };
@@ -39,10 +39,10 @@ function lookStyles(look: NonNullable<IconButtonProps['look']>, pressed: boolean
     return pressed
       ? [
           styles.raised,
-          raised(colors.border, depth.pressed, colors.borderSubtle),
+          raised(colors.edge, depth.pressed, colors.borderSubtle),
           pressedOffset(depth.sm),
         ]
-      : [styles.raised, raised(colors.border, depth.sm, colors.borderSubtle)];
+      : [styles.raised, raised(colors.edge, depth.sm, colors.borderSubtle)];
   }
   if (pressed) return styles.pressed;
   return look === 'filled' ? styles.filled : null;
