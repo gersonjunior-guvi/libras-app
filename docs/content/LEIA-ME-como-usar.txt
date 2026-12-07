@@ -1,0 +1,23 @@
+KIT PARA GERAR AS IMAGENS DOS SINAIS (LibrasJá)
+
+Arquivos deste zip:
+- prompt-exemplo-sinal-ola.txt: modelo de prompt para um sinal (Olá!, com seta). Use este para cada sinal novo.
+- prompt-personagem-rapaz.txt: o prompt que gerou o rapaz em repouso (só se precisar refazer o personagem).
+- 1-imagem-de-estilo.png: define o traço preto, o fundo branco e a espessura da linha.
+- 2-imagem-de-personagem.png: o busto do rapaz já aprovado (mesmo rosto, cabelo, camiseta e enquadramento).
+
+Passo a passo:
+1. No Gemini, abra uma conversa nova, ative "Criar imagem" e escolha a proporção 1:1.
+2. Anexe primeiro 1-imagem-de-estilo.png e depois 2-imagem-de-personagem.png.
+   Se ajudar, anexe também uma foto de alguém fazendo o sinal.
+3. Copie o texto de prompt-exemplo-sinal-ola.txt e troque só:
+   - o nome do sinal;
+   - o bloco "CONFIGURAÇÃO DO SINAL";
+   - a "SETA DE MOVIMENTO", se o sinal tiver movimento.
+   Não mexa no resto, senão o personagem muda de uma imagem para outra.
+4. Escreva o lado da mão assim: "mão direita da pessoa, que aparece à esquerda da imagem".
+5. Se a imagem sair errada, gere de novo numa conversa nova (corrigir na mesma conversa quase não funciona).
+6. Baixe no tamanho original e converta para WebP 1024x1024:
+   cwebp -quiet -q 80 -resize 1024 1024 entrada.jpeg -o saida.webp
+7. Nome do arquivo em minúsculas, sem acento e com o número do quadro, ex.: familia-mae-1.webp.
+   Fundo branco, sem nenhum texto na imagem.

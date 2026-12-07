@@ -1,0 +1,129 @@
+Use as imagens anexadas como referência.
+
+- IMAGEM DE ESTILO: define o padrão visual que deve ser reproduzido exatamente (fundo, preenchimento branco, contorno preto, espessura do traço, nível de detalhe e iluminação). Ela mostra apenas uma mão; reproduza o mesmo traço no busto inteiro.
+- IMAGEM DE PERSONAGEM (quando anexada): define a pessoa, o rosto, o cabelo, a roupa, o enquadramento e a escala, que devem ser idênticos em todas as imagens.
+- IMAGEM DE CONFIGURAÇÃO (quando anexada): foto de referência que define a posição exata das mãos, do braço e a expressão facial deste quadro.
+
+Se nenhuma imagem de configuração for anexada, siga estritamente a descrição textual abaixo. A posição das mãos nunca deve ser copiada da imagem de estilo nem da imagem de personagem, pois pertencem a outros sinais.
+
+Gere uma única imagem quadrada (1:1) representando exclusivamente o quadro 1 de 1 do sinal "Personagem neutro" da Libras (Língua Brasileira de Sinais).
+
+CONFIGURAÇÃO DO SINAL — "Personagem neutro" — QUADRO 1/1
+Este quadro mostra o personagem em repouso, sem fazer nenhum sinal e sem movimento.
+
+mãos usadas: nenhuma; os dois braços ficam relaxados e soltos ao lado do corpo, e as mãos não aparecem na imagem;
+configuração da mão direita: não visível, pois a mão fica abaixo da linha que fecha a base do busto;
+orientação da palma da mão direita: não visível;
+ponto de articulação: nenhum; braço direito solto ao lado do tronco, ombro relaxado, sem levantar o braço, e a mão abaixo da linha que fecha a base do busto, fora do enquadramento;
+mão esquerda: relaxada, fora do enquadramento; braço esquerdo solto ao lado do tronco, espelhando o direito, e a mão abaixo da linha que fecha a base do busto;
+expressão facial: neutra e amigável, boca fechada com um leve sorriso, sobrancelhas relaxadas;
+olhar: voltado para o observador;
+nenhum dedo adicional estendido;
+anatomia humana realista e proporcional.
+
+O sinal precisa ser imediatamente reconhecível em Libras.
+Não interprete o sinal como ASL ou outra língua de sinais, nem como um gesto comum: use especificamente a Libras.
+
+ESTILO VISUAL
+Reproduza fielmente a linguagem visual da imagem de estilo:
+
+fundo branco sólido, uniforme, sem gradientes;
+pessoa, roupa, rosto e mãos preenchidos em branco puro (#FFFFFF), sem cor;
+contorno preto contínuo, definido, de espessura constante, igual ao da imagem de estilo;
+o contorno preto é o único elemento que separa a figura do fundo;
+rosto desenhado apenas com linhas: olhos, sobrancelhas, nariz e boca simples, legíveis o suficiente para mostrar a expressão facial;
+cabelo apenas em contorno, sem preenchimento;
+roupa lisa, com decote simples, sem estampas, botões, logotipos ou detalhes;
+ilustração limpa e didática;
+aparência profissional;
+visual simples, semelhante a material educacional;
+sem textura;
+sem sombras;
+sem sombreamento ou preenchimento cinza;
+sem reflexos;
+sem objetos;
+sem cenário.
+
+As mãos e o rosto são os elementos principais da imagem.
+
+CONTORNO FECHADO
+A figura precisa ser uma forma fechada, como um adesivo recortado:
+
+desenhar uma linha preta horizontal na altura do meio do peito, ligando o contorno do lado esquerdo do corpo ao do lado direito;
+essa linha fecha a base do busto e tem a mesma espessura do restante do contorno;
+o corpo termina exatamente nessa linha;
+contorno contínuo, sem nenhuma abertura, falha ou interrupção;
+nenhuma parte da figura pode ser cortada por uma borda da imagem.
+
+COMPOSIÇÃO
+formato 1:1;
+uma única pessoa, de frente;
+busto: do topo da cabeça até o meio do peito;
+figura centralizada horizontalmente;
+cabeça sempre na mesma posição e no mesmo tamanho em todas as imagens;
+mãos e braços completamente visíveis, inclusive quando estiverem afastados do corpo;
+margem uniforme ao redor da figura, com espaço suficiente para as mãos;
+mesma escala, perspectiva e distância da câmera que a imagem de personagem.
+
+PADRONIZAÇÃO PARA APLICATIVO
+Esta imagem faz parte de uma coleção de sinais de Libras, junto com o alfabeto manual.
+Mantenha um padrão que possa ser repetido exatamente nas demais imagens:
+
+mesma pessoa;
+mesma roupa;
+mesmo cabelo;
+mesma cor do fundo e da figura;
+mesma espessura de contorno;
+mesmo enquadramento e escala;
+mesmo estilo de ilustração;
+mesmo nível de detalhamento;
+mão direita como dominante.
+
+A única coisa que deve mudar entre as imagens é a posição das mãos, dos braços e a expressão facial de cada quadro.
+
+REGRAS ANATÔMICAS
+Cada mão deve ter exatamente cinco dedos e anatomia correta.
+Não gerar:
+
+dedos extras;
+dedos ausentes;
+dedos fundidos;
+dedos deformados;
+dedos impossíveis;
+articulações deformadas;
+mãos ou braços extras;
+mão duplicada ou rastro de movimento (motion blur, mãos fantasmas);
+pessoa duplicada;
+acessórios;
+óculos;
+brincos;
+anéis;
+relógios;
+pulseiras;
+tatuagens.
+
+SEM TEXTO
+A imagem não deve conter nenhum texto:
+
+sem letras;
+sem números;
+sem legendas;
+sem rótulos;
+sem marca d'água;
+sem assinatura.
+
+CONTROLE FINAL
+Antes de gerar a imagem, verifique cuidadosamente:
+
+- É especificamente o sinal "Personagem neutro" em Libras, e não um gesto comum ou de outra língua de sinais?
+- A mão está no ponto de articulação descrito (nenhum; braços soltos ao lado do tronco e mãos abaixo da linha da base do busto, fora do enquadramento)?
+- A configuração dos dedos e a orientação da palma estão exatamente como descrito?
+- A expressão facial corresponde à descrita?
+- Este quadro mostra só o momento 1/1, sem misturar com outros momentos do movimento?
+- A pessoa, a roupa, a escala e o enquadramento são idênticos aos da imagem de personagem?
+- Todas as mãos têm cinco dedos anatomicamente corretos?
+- O fundo e a figura estão brancos, separados apenas pelo contorno preto?
+- A linha que fecha a base do busto existe e nenhuma parte da figura toca as bordas?
+- A imagem está completamente livre de texto?
+
+Gere somente a imagem final deste quadro. Não mostrar outros quadros, outras pessoas, múltiplas poses ou versões alternativas.
