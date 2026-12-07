@@ -8,3 +8,6 @@ android
 .next
 next-env.d.ts
 *.tsbuildinfo
+
+# Vercel (Build Output API e link da CLI)
+.vercel

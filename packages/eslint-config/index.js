@@ -19,7 +19,7 @@ export const projectRules = {
 };
 
 export const base = defineConfig([
-  globalIgnores(['**/dist/', '**/node_modules/', '**/.expo/', '**/coverage/']),
+  globalIgnores(['**/dist/', '**/node_modules/', '**/.expo/', '**/coverage/', '**/.vercel/']),
   js.configs.recommended,
   tseslint.configs.strict,
   tseslint.configs.stylistic,

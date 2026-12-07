@@ -19,7 +19,9 @@ src/
     application/      # Clock
     infrastructure/   # db, plugin de auth, error handler, env
   container.ts        # Composition root manual
-  server.ts           # Ponto de entrada (nome que a Vercel detecta)
+  createServer.ts     # Monta o app a partir do env (usado pelos dois pontos de entrada)
+  main.ts             # Servidor local (pnpm dev / start)
+  vercel.ts           # Handler da função da Vercel
 ```
 
 ## Regras de arquitetura
@@ -132,7 +134,8 @@ src/
 
 - Variáveis de ambiente validadas com Zod em `shared/infrastructure/env.ts` na inicialização. A aplicação não sobe com env inválido.
 - `SUPABASE_URL` dá origem ao JWKS, ao `iss` esperado e à API administrativa do Auth. `SUPABASE_SECRET_KEY` (`sb\_secret\_…`) é usada só na API administrativa (ex.: excluir conta).
-- O servidor escuta em `0.0.0.0` e na porta de `process.env.PORT` (a Vercel informa a porta por `PORT`). O ponto de entrada é `src/server.ts`: a Vercel só detecta `src/server.*`, `src/index.*` ou `src/app.*`, então ele não pode ser renomeado.
+- Local: `main.ts` escuta em `0.0.0.0` e na porta de `process.env.PORT`.
+- Deploy na Vercel (projeto com Root Directory `apps/bff`): o `vercel.json` roda `pnpm build:vercel`, que empacota `src/vercel.ts` com o esbuild (dependências incluídas) no formato da Build Output API (`.vercel/output`, fora do git). A Vercel não compila o nosso TypeScript: o builder dela usa um compilador antigo que ignora o nosso tsconfig e compila sem `strict`, o que quebra o código. Não troque esse build pela detecção automática de Fastify da Vercel.
 - Nenhum estado em memória que precise sobreviver entre requisições, exceto cache de currículo invalidado por `content\_version`.
 
 ## Testes

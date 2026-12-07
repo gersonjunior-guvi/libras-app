@@ -7,8 +7,8 @@ import pkg from '../package.json' with { type: 'json' };
 const external = Object.keys(pkg.dependencies).filter((name) => !name.startsWith('@libras/'));
 
 await build({
-  entryPoints: ['src/server.ts'],
-  outfile: 'dist/server.js',
+  entryPoints: ['src/main.ts'],
+  outfile: 'dist/main.js',
   bundle: true,
   platform: 'node',
   format: 'esm',
