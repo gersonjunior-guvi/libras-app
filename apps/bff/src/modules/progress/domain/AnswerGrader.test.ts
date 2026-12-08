@@ -92,3 +92,61 @@ describe('AnswerGrader.grade', () => {
     ]);
   });
 });
+
+describe('AnswerGrader.grade with composed answers', () => {
+  const labeled = (id: string) => ({ id, label: id.toUpperCase(), images: image(id) });
+  const pairs: Exercise = {
+    id: 'ex-pairs',
+    type: 'match_pairs',
+    pairs: [labeled('a'), labeled('b')],
+  };
+  const spelling: Exercise = {
+    id: 'ex-spell',
+    type: 'fingerspelling',
+    word: 'OVO',
+    options: [labeled('v'), labeled('o')],
+    correctOptionIds: ['o', 'v', 'o'],
+  };
+  const handshape: Exercise = {
+    id: 'ex-hand',
+    type: 'handshape',
+    sign: labeled('j'),
+    options: [labeled('i'), labeled('l')],
+    correctOptionId: 'i',
+  };
+  const isCorrect = (exercise: Exercise, answer: LessonAnswer['answer']) =>
+    AnswerGrader.grade([exercise], [{ exerciseId: exercise.id, answer }])[0]?.correct;
+  const match = (...links: [string, string][]): LessonAnswer['answer'] => ({
+    type: 'match_pairs',
+    matches: links.map(([signId, wordId]) => ({ signId, wordId })),
+  });
+
+  it('needs every pair linked, in any order', () => {
+    expect(isCorrect(pairs, match(['b', 'b'], ['a', 'a']))).toBe(true);
+    expect(isCorrect(pairs, match(['a', 'b'], ['b', 'a']))).toBe(false);
+    expect(isCorrect(pairs, match(['a', 'a']))).toBe(false);
+  });
+
+  it('does not accept every combination of links at once', () => {
+    const everything = match(['a', 'a'], ['a', 'b'], ['b', 'a'], ['b', 'b']);
+
+    expect(isCorrect(pairs, everything)).toBe(false);
+  });
+
+  it('needs the whole spelling in order', () => {
+    const spell = (...optionIds: string[]): LessonAnswer['answer'] => ({
+      type: 'fingerspelling',
+      optionIds,
+    });
+
+    expect(isCorrect(spelling, spell('o', 'v', 'o'))).toBe(true);
+    expect(isCorrect(spelling, spell('v', 'o', 'o'))).toBe(false);
+    expect(isCorrect(spelling, spell('o', 'v'))).toBe(false);
+    expect(isCorrect(spelling, spell('o', 'v', 'o', 'v'))).toBe(false);
+  });
+
+  it('grades handshape by the chosen option', () => {
+    expect(isCorrect(handshape, { type: 'handshape', optionId: 'i' })).toBe(true);
+    expect(isCorrect(handshape, { type: 'handshape', optionId: 'l' })).toBe(false);
+  });
+});

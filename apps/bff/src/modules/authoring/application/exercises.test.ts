@@ -2,7 +2,7 @@ import type { AdminSign } from '@libras/contracts';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { SequentialIdGenerator } from '../../../shared/application/SequentialIdGenerator';
-import { buildExercise, withSign } from '../domain/CmsExercise';
+import { buildExercise, exerciseFields, shownSignIds, withSign } from '../domain/CmsExercise';
 import type { CmsSign } from '../domain/CmsSignRepository';
 import { InMemoryCmsExercises } from '../testing/InMemoryCmsExercises';
 import { InMemoryCmsSigns } from '../testing/InMemoryCmsSigns';
@@ -83,6 +83,63 @@ describe('buildExercise', () => {
     expect(produce.type === 'word_to_sign' && produce.options[1]?.images).toEqual([
       { url: 'https://x.test/a-1.webp', alt: 'Mão do A' },
     ]);
+  });
+});
+
+describe('match_pairs, fingerspelling and handshape', () => {
+  const pairs = buildExercise('p', { type: 'match_pairs', signIds: ['a', 'b'] }, byId);
+  const spelling = buildExercise(
+    's',
+    { type: 'fingerspelling', signIds: ['b', 'a'], spelling: ['a', 'b', 'a'] },
+    byId,
+  );
+  const handshape = buildExercise(
+    'h',
+    { type: 'handshape', shownSignId: 'oi', signIds: ['a', 'b'], correctSignId: 'b' },
+    byId,
+  );
+
+  it('builds them from the signs', () => {
+    expect(pairs).toMatchObject({ pairs: [{ id: 'a', label: 'A' }, { id: 'b' }] });
+    expect(spelling).toMatchObject({ word: 'ABA', correctOptionIds: ['a', 'b', 'a'] });
+    expect(handshape).toMatchObject({ sign: { id: 'oi', label: 'Oi' }, correctOptionId: 'b' });
+  });
+
+  it('gives back the fields the CMS edits, with every sign shown', () => {
+    expect(exerciseFields(spelling)).toMatchObject({
+      signIds: ['b', 'a'],
+      spelling: ['a', 'b', 'a'],
+    });
+    expect(shownSignIds(exerciseFields(pairs))).toEqual(['a', 'b']);
+    expect(shownSignIds(exerciseFields(handshape))).toEqual(['oi', 'a', 'b']);
+  });
+
+  it('follows an edited sign', () => {
+    const imageUrls = ['https://x.test/v2.webp'];
+    const editedA: CmsSign = { ...sign('a', 'Á'), imageUrls };
+    const editedOi: CmsSign = { ...sign('oi', 'Olá'), imageUrls };
+
+    expect(withSign(pairs, editedA)).toMatchObject({
+      pairs: [{ label: 'Á', images: [{ url: imageUrls[0] }] }, { label: 'B' }],
+    });
+    expect(withSign(spelling, editedA)).toMatchObject({ word: 'ÁBÁ' });
+    expect(withSign(handshape, editedOi)).toMatchObject({
+      sign: { label: 'Olá', images: [{ url: imageUrls[0] }] },
+      options: [{ label: 'A' }, { label: 'B' }],
+    });
+  });
+
+  it('refuses a handshape exercise about an unknown sign', async () => {
+    const create = new CreateExercise(exercises, signs, new SequentialIdGenerator());
+    const result = await create.execute({
+      lessonId: 'vogais',
+      type: 'handshape',
+      shownSignId: 'zz',
+      signIds: ['a', 'b'],
+      correctSignId: 'a',
+    });
+
+    expect(result.ok || result.error.code).toBe('UNKNOWN_SIGN');
   });
 });
 

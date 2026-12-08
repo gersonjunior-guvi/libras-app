@@ -6,6 +6,7 @@ import type { DbExecutor } from '../../../shared/infrastructure/db/client';
 import { exercises, exerciseSigns, lessons } from '../../../shared/infrastructure/db/schema';
 import {
   exerciseFields,
+  shownSignIds,
   type CmsExerciseRepository,
   type CmsLessonExercises,
 } from '../domain/CmsExercise';
@@ -18,9 +19,9 @@ const textArray = (values: readonly string[]) =>
     sql`, `,
   )}]::text[]`;
 
-// Rows of exercise_signs: the signs an exercise shows are its options.
+// Rows of exercise_signs: every sign the exercise shows.
 const signRows = (exercise: Exercise) =>
-  exerciseFields(exercise).signIds.map((signId) => ({ exerciseId: exercise.id, signId }));
+  shownSignIds(exerciseFields(exercise)).map((signId) => ({ exerciseId: exercise.id, signId }));
 
 export class DrizzleCmsExerciseRepository implements CmsExerciseRepository {
   constructor(private readonly db: DbExecutor) {}
