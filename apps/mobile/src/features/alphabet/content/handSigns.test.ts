@@ -1,4 +1,4 @@
-import { findHandSign } from './handSigns';
+import { findHandSign, letters, numbers } from './handSigns';
 
 describe('handSigns', () => {
   it('shows 10 in two parts, ending in the 0 handshape', () => {
@@ -15,5 +15,19 @@ describe('handSigns', () => {
 
   it('keeps a single picture for a sign without parts', () => {
     expect(findHandSign('letter-A')?.images).toHaveLength(1);
+  });
+
+  it('gives every sign a small copy of its first picture for the tile', () => {
+    for (const sign of [...letters, ...numbers]) {
+      const [first] = sign.images;
+      expect(sign.thumbnail).toEqual({ source: expect.anything(), alt: first.alt });
+      expect(sign.thumbnail).not.toEqual(first);
+    }
+  });
+
+  it('uses the first part of a sign in parts as its thumbnail', () => {
+    expect(findHandSign('number-10')?.thumbnail.alt).toBe(
+      'Configuração de mão do número 10, parte 1 de 2',
+    );
   });
 });

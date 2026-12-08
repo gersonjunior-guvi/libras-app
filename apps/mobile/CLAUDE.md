@@ -51,6 +51,7 @@ src/
 
 * Cada tipo de exercício é um componente em `features/lesson/exercises/`, registrado no registry `Record<ExerciseType, ComponentType<ExerciseProps>>`.
 * Para adicionar um tipo: criar o schema em `contracts`, criar o componente e registrá-lo. O player da lição não deve ser alterado.
+* Exercícios de resposta composta (`match_pairs`, `fingerspelling`) guardam a resposta incompleta no próprio componente e chamam `onAnswerChange(null)` até ela ficar completa: é o que mantém o "Verificar" desabilitado.
 * A correção local serve apenas para feedback imediato. O resultado oficial vem do BFF.
 
 ## Fluxo da lição
@@ -110,7 +111,8 @@ Na home, os módulos ficam numa estrada vertical (`ModuleRoad` → `ModuleStatio
 
 * Sempre use `expo-image` com `cachePolicy="memory-disk"`. Nunca use o `Image` do React Native.
 * Toda imagem de sinal tem `accessibilityLabel` a partir do campo `alt`.
-* Imagens do alfabeto manual e dos números são embarcadas no app, em `assets/images/hand-signs/` (`letter-a.webp`, `number-1.webp`), importadas em `features/alphabet/content/handSigns.ts` e passadas ao `SignImage` como `BundledSignImage` (`source` + `alt`). Um sinal ainda sem imagem mostra o placeholder. As demais vêm do Supabase Storage.
+* Imagens do alfabeto manual e dos números são embarcadas no app, em `assets/images/hand-signs/` (`letter-a.webp`, `number-1.webp`), importadas em `features/alphabet/content/handSigns.ts` e passadas ao `SignImage` como `BundledSignImage` (`source` + `alt`). Um sinal ainda sem imagem mostra o placeholder.
+* A grade do alfabeto mostra todos os sinais de uma vez, e cada imagem é descompactada no tamanho do arquivo, não no do quadro. Por isso as imagens embarcadas têm 512 px (o maior quadro que as mostra tem 140 pt, uns 420 px numa tela 3x), e os quadros da grade usam miniaturas de 256 px da primeira imagem (`assets/images/hand-signs/thumbnails/`, mesmo nome de arquivo, campo `thumbnail` do `HandSign`). Um sinal novo embarcado precisa da imagem e da miniatura. As demais vêm do Supabase Storage.
 
 ## Acessibilidade
 

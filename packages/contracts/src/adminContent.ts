@@ -117,65 +117,91 @@ export type SignImageUploadResponse = z.infer<typeof SignImageUploadResponse>;
 
 // Exercises
 
-// The exercise types the CMS edits. All show registered signs as options: sign_to_word
-// shows the correct sign and asks for its label; word_to_sign shows the label and asks for
-// the sign; dialogue_completion describes a situation (`prompt`) and asks for the sign.
-export const AdminExerciseType = z.enum(['sign_to_word', 'word_to_sign', 'dialogue_completion']);
+// The exercise types the CMS edits. All of them are built by choosing registered signs.
+export const AdminExerciseType = z.enum([
+  'sign_to_word',
+  'word_to_sign',
+  'dialogue_completion',
+  'match_pairs',
+  'fingerspelling',
+  'handshape',
+]);
 export type AdminExerciseType = z.infer<typeof AdminExerciseType>;
 
-// The app lays the options out in a 2 × 2 grid.
+// What fits on the app's screen: a 2 × 2 grid, four rows of pairs, or a keyboard of six signs.
 export const EXERCISE_MIN_OPTIONS = 2;
 export const EXERCISE_MAX_OPTIONS = 4;
 export const EXERCISE_PROMPT_MAX_LENGTH = 200;
+export const FINGERSPELLING_MAX_OPTIONS = 6;
+export const FINGERSPELLING_MIN_LETTERS = 2;
+export const FINGERSPELLING_MAX_LETTERS = 8;
 
-const ExerciseFields = {
-  type: AdminExerciseType,
-  // Signs shown as the options, in the order the learner sees them.
-  signIds: z
+// Signs shown as the options, in the order the learner sees them.
+const optionSignIds = (max: number) =>
+  z
     .array(ContentId)
     .min(EXERCISE_MIN_OPTIONS)
-    .max(EXERCISE_MAX_OPTIONS)
-    .refine((ids) => new Set(ids).size === ids.length, { message: 'Repeated sign' }),
+    .max(max)
+    .refine((ids) => new Set(ids).size === ids.length, { message: 'Repeated sign' });
+
+const ChoiceFields = {
+  signIds: optionSignIds(EXERCISE_MAX_OPTIONS),
   // One of `signIds`: the right answer.
   correctSignId: ContentId,
-  // The situation the learner answers with a sign. Only (and always) in dialogue_completion.
-  prompt: z.string().trim().min(1).max(EXERCISE_PROMPT_MAX_LENGTH).optional(),
 };
 
-function ensureConsistentFields(
-  exercise: {
-    type: AdminExerciseType;
-    signIds: string[];
-    correctSignId: string;
-    prompt?: string | undefined;
-  },
-  ctx: z.RefinementCtx,
-): void {
-  if (!exercise.signIds.includes(exercise.correctSignId)) {
-    ctx.addIssue({
-      code: 'custom',
-      path: ['correctSignId'],
-      message: 'correctSignId must be one of signIds',
-    });
-  }
-  const needsPrompt = exercise.type === 'dialogue_completion';
-  if (needsPrompt !== (exercise.prompt !== undefined)) {
-    ctx.addIssue({
-      code: 'custom',
-      path: ['prompt'],
-      message: needsPrompt ? 'prompt is required' : 'prompt is only for dialogue_completion',
-    });
-  }
-}
+const ExerciseFields = z.discriminatedUnion('type', [
+  // Shows the correct sign and asks for its label.
+  z.object({ type: z.literal('sign_to_word'), ...ChoiceFields }),
+  // Shows the label and asks for the sign.
+  z.object({ type: z.literal('word_to_sign'), ...ChoiceFields }),
+  // Describes a situation (`prompt`, which never names the answer) and asks for the sign.
+  z.object({
+    type: z.literal('dialogue_completion'),
+    prompt: z.string().trim().min(1).max(EXERCISE_PROMPT_MAX_LENGTH),
+    ...ChoiceFields,
+  }),
+  // Every sign is linked to its own label, so there is no answer to choose.
+  z.object({ type: z.literal('match_pairs'), signIds: optionSignIds(EXERCISE_MAX_OPTIONS) }),
+  z.object({
+    type: z.literal('fingerspelling'),
+    signIds: optionSignIds(FINGERSPELLING_MAX_OPTIONS),
+    // The word, one sign per letter, all from `signIds`. A sign may repeat.
+    spelling: z.array(ContentId).min(FINGERSPELLING_MIN_LETTERS).max(FINGERSPELLING_MAX_LETTERS),
+  }),
+  // Shows `shownSignId` and asks which option has the same handshape.
+  z.object({ type: z.literal('handshape'), shownSignId: ContentId, ...ChoiceFields }),
+]);
 
-export const AdminExercise = z
-  .object({
+// POST /v1/admin/lessons/:lessonId/exercises creates (at the end of the lesson); PUT
+// /v1/admin/exercises/:exerciseId replaces every field. The BFF copies the label and the
+// images of each sign into the exercise, as the app receives it.
+export const SaveExerciseRequest = ExerciseFields.superRefine((exercise, ctx) => {
+  const refuse = (field: string, message: string) =>
+    ctx.addIssue({ code: 'custom', path: [field], message });
+
+  if ('correctSignId' in exercise && !exercise.signIds.includes(exercise.correctSignId)) {
+    refuse('correctSignId', 'correctSignId must be one of signIds');
+  }
+  if (
+    exercise.type === 'fingerspelling' &&
+    !exercise.spelling.every((id) => exercise.signIds.includes(id))
+  ) {
+    refuse('spelling', 'every sign of spelling must be one of signIds');
+  }
+  if (exercise.type === 'handshape' && exercise.signIds.includes(exercise.shownSignId)) {
+    refuse('shownSignId', 'shownSignId cannot be one of the options');
+  }
+});
+export type SaveExerciseRequest = z.infer<typeof SaveExerciseRequest>;
+
+export const AdminExercise = SaveExerciseRequest.and(
+  z.object({
     id: ContentId,
-    ...ExerciseFields,
     // The exercise exactly as the app receives it, for the preview.
     payload: Exercise,
-  })
-  .superRefine(ensureConsistentFields);
+  }),
+);
 export type AdminExercise = z.infer<typeof AdminExercise>;
 
 // GET /v1/admin/lessons/:lessonId/exercises — the lesson and its exercises in order.
@@ -184,12 +210,6 @@ export const AdminLessonExercisesResponse = z.object({
   exercises: z.array(AdminExercise),
 });
 export type AdminLessonExercisesResponse = z.infer<typeof AdminLessonExercisesResponse>;
-
-// POST /v1/admin/lessons/:lessonId/exercises creates (at the end of the lesson); PUT
-// /v1/admin/exercises/:exerciseId replaces every field. The BFF copies the label and the
-// images of each sign into the exercise, as the app receives it.
-export const SaveExerciseRequest = z.object(ExerciseFields).superRefine(ensureConsistentFields);
-export type SaveExerciseRequest = z.infer<typeof SaveExerciseRequest>;
 
 // Study groups and studies
 

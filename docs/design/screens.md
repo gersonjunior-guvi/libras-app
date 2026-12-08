@@ -79,6 +79,16 @@ Ligar 4 sinais às 4 palavras.
 **Componentes:** `Header`, kicker, título `heading`, contador "X de 4 pares", duas colunas de `Card` tocáveis (sinal / palavra) com estados padrão, selecionado (accent), par certo (success) e par errado (danger). `Button` primário fica desabilitado até completar ("CONCLUIR EXERCÍCIO").
 Corresponde a `match_pairs`.
 
+No app: o aluno liga os pares (cartões ligados mostram o mesmo número; tocar de novo desfaz) e só depois toca em "Verificar", como nos outros exercícios. Após a correção, cada significado vai para o lado do seu sinal.
+
+### 8b. Exercício: soletração (não existe no design)
+"Soletre CABO". Um espaço por letra e, abaixo, um teclado de até 6 sinais; "Apagar a última letra" desfaz. Após a correção, o teclado sai e, se houve erro, a resposta certa aparece abaixo da do aluno.
+Corresponde a `fingerspelling`.
+
+### 8c. Exercício: mesma mão (não existe no design)
+"Qual destes sinais usa a mesma mão de J?" O sinal fica no topo e há uma grade 2×2 de sinais. Os nomes das opções aparecem só após a correção.
+Corresponde a `handshape`.
+
 ### 9. Veredito (sobreposto aos exercícios)
 Feedback imediato após responder.
 **Componentes:** `BottomSheet` tonal (success "Isso!" ou danger "Ainda não"), ícone em círculo, título, XP ganho, explicação e `Button` "CONTINUAR" turquesa, como toda ação.

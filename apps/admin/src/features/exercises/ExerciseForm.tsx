@@ -5,6 +5,8 @@ import {
   EXERCISE_MAX_OPTIONS,
   EXERCISE_MIN_OPTIONS,
   EXERCISE_PROMPT_MAX_LENGTH,
+  FINGERSPELLING_MAX_LETTERS,
+  FINGERSPELLING_MAX_OPTIONS,
   SaveExerciseRequest,
   type AdminExercise,
   type AdminSign,
@@ -54,9 +56,19 @@ function repeatedLabels(chosen: readonly AdminSign[]): string[] {
 export function ExerciseForm({ signs, initial, onSave, onCancel }: ExerciseFormProps) {
   const [type, setType] = useState<AdminExerciseType>(initial?.type ?? 'sign_to_word');
   const [signIds, setSignIds] = useState<string[]>(initial?.signIds ?? []);
-  const [correctSignId, setCorrectSignId] = useState<string | null>(initial?.correctSignId ?? null);
+  const [correctSignId, setCorrectSignId] = useState<string | null>(
+    initial && 'correctSignId' in initial ? initial.correctSignId : null,
+  );
+  const [spelling, setSpelling] = useState<string[]>(
+    initial?.type === 'fingerspelling' ? initial.spelling : [],
+  );
+  const [shownSignId, setShownSignId] = useState<string | null>(
+    initial?.type === 'handshape' ? initial.shownSignId : null,
+  );
   // Kept while switching types, so a prompt is not lost to a misclick; sent only when used.
-  const [prompt, setPrompt] = useState(initial?.prompt ?? '');
+  const [prompt, setPrompt] = useState(
+    initial?.type === 'dialogue_completion' ? initial.prompt : '',
+  );
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -68,10 +80,15 @@ export function ExerciseForm({ signs, initial, onSave, onCancel }: ExerciseFormP
     type,
     signIds,
     correctSignId,
-    prompt: needsPrompt ? prompt : undefined,
+    spelling,
+    shownSignId,
+    prompt,
   });
   const canSave = request.success && repeated.length === 0 && !saving;
-  const full = signIds.length >= EXERCISE_MAX_OPTIONS;
+  const hasOneAnswer = type !== 'match_pairs' && type !== 'fingerspelling';
+  const maxOptions = type === 'fingerspelling' ? FINGERSPELLING_MAX_OPTIONS : EXERCISE_MAX_OPTIONS;
+  const full = signIds.length >= maxOptions;
+  const shown = shownSignId === null ? undefined : signsById.get(shownSignId);
 
   function add(id: string) {
     setSignIds((ids) => [...ids, id]);
@@ -81,6 +98,7 @@ export function ExerciseForm({ signs, initial, onSave, onCancel }: ExerciseFormP
 
   function remove(id: string) {
     setSignIds((ids) => ids.filter((candidate) => candidate !== id));
+    setSpelling((ids) => ids.filter((candidate) => candidate !== id));
     if (correctSignId === id) setCorrectSignId(null);
   }
 
@@ -151,16 +169,46 @@ export function ExerciseForm({ signs, initial, onSave, onCancel }: ExerciseFormP
           </label>
         )}
 
+        {type === 'handshape' && (
+          <fieldset className="grid gap-3">
+            <legend className="mb-2 font-semibold">Sinal mostrado</legend>
+            {shown ? (
+              <div className="flex flex-wrap items-center gap-3 rounded-sm bg-surface-subtle px-3 py-2">
+                {shown.imageUrls[0] && (
+                  <SignThumb url={shown.imageUrls[0]} alt={shown.alt} size="sm" />
+                )}
+                <span className="font-bold">{shown.label}</span>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="ml-auto"
+                  onClick={() => setShownSignId(null)}
+                >
+                  Trocar sinal mostrado
+                </Button>
+              </div>
+            ) : (
+              <SignSearch
+                signs={signs}
+                label="Escolher o sinal mostrado"
+                excludeIds={signIds}
+                onPick={(sign) => setShownSignId(sign.id)}
+              />
+            )}
+          </fieldset>
+        )}
+
         <fieldset className="grid gap-3">
           <legend className="mb-2 font-semibold">
             Opções{' '}
             <span className="font-normal text-text-muted">
-              ({EXERCISE_MIN_OPTIONS} a {EXERCISE_MAX_OPTIONS} sinais)
+              ({EXERCISE_MIN_OPTIONS} a {maxOptions} sinais)
             </span>
           </legend>
           <p className={hintClassName}>
-            Marque a resposta certa. As opções aparecem para o aluno nesta ordem; evite deixar a
-            certa sempre no mesmo lugar.
+            {hasOneAnswer
+              ? 'Marque a resposta certa. As opções aparecem para o aluno nesta ordem; evite deixar a certa sempre no mesmo lugar.'
+              : 'Os sinais aparecem para o aluno nesta ordem.'}
           </p>
 
           {chosen.length > 0 && (
@@ -174,15 +222,17 @@ export function ExerciseForm({ signs, initial, onSave, onCancel }: ExerciseFormP
                     <SignThumb url={sign.imageUrls[0]} alt={sign.alt} size="sm" />
                   )}
                   <span className="min-w-24 font-bold">{sign.label}</span>
-                  <label className="flex items-center gap-1.5 text-[13px] font-semibold">
-                    <input
-                      type="radio"
-                      name="correct-sign"
-                      checked={correctSignId === sign.id}
-                      onChange={() => setCorrectSignId(sign.id)}
-                    />
-                    Resposta certa
-                  </label>
+                  {hasOneAnswer && (
+                    <label className="flex items-center gap-1.5 text-[13px] font-semibold">
+                      <input
+                        type="radio"
+                        name="correct-sign"
+                        checked={correctSignId === sign.id}
+                        onChange={() => setCorrectSignId(sign.id)}
+                      />
+                      Resposta certa
+                    </label>
+                  )}
                   <div className="ml-auto flex">
                     <Button
                       variant="ghost"
@@ -236,16 +286,56 @@ export function ExerciseForm({ signs, initial, onSave, onCancel }: ExerciseFormP
           </div>
 
           {full ? (
-            <p className={hintClassName}>Limite de {EXERCISE_MAX_OPTIONS} opções atingido.</p>
+            <p className={hintClassName}>
+              {signIds.length > maxOptions
+                ? `Este tipo aceita até ${maxOptions} opções: remova ${signIds.length - maxOptions}.`
+                : `Limite de ${maxOptions} opções atingido.`}
+            </p>
           ) : (
             <SignSearch
               signs={signs}
               label="Adicionar sinal"
-              excludeIds={signIds}
+              excludeIds={type === 'handshape' && shownSignId ? [...signIds, shownSignId] : signIds}
               onPick={(sign) => add(sign.id)}
             />
           )}
         </fieldset>
+
+        {type === 'fingerspelling' && (
+          <fieldset className="grid gap-3">
+            <legend className="mb-2 font-semibold">Palavra</legend>
+            <p className={hintClassName}>
+              Monte a palavra com os sinais das opções, na ordem. Um sinal pode se repetir (até{' '}
+              {FINGERSPELLING_MAX_LETTERS} letras).
+            </p>
+            <output aria-label="Palavra" className="text-xl font-bold">
+              {spelling.map((id) => signsById.get(id)?.label ?? '?').join('') || '—'}
+            </output>
+            <div className="flex flex-wrap gap-2">
+              {chosen.map((sign) => (
+                <Button
+                  key={sign.id}
+                  variant="secondary"
+                  size="sm"
+                  aria-label={`Acrescentar “${sign.label}” à palavra`}
+                  disabled={spelling.length >= FINGERSPELLING_MAX_LETTERS}
+                  onClick={() => setSpelling((ids) => [...ids, sign.id])}
+                >
+                  {sign.label}
+                </Button>
+              ))}
+              {spelling.length > 0 && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setSpelling((ids) => ids.slice(0, -1))}
+                >
+                  Apagar última letra
+                </Button>
+              )}
+            </div>
+          </fieldset>
+        )}
       </Card>
 
       <div className="flex gap-2">

@@ -49,7 +49,8 @@ type LessonSession = {
 
 type LessonState = LessonSession & {
   start: (lessonId: string) => Promise<void>;
-  select: (answer: ExerciseAnswer) => void;
+  /** Null clears the choice, when the learner undoes part of the answer. */
+  select: (answer: ExerciseAnswer | null) => void;
   check: () => Verdict | null;
   advance: () => 'next' | 'finished';
   submit: () => void;

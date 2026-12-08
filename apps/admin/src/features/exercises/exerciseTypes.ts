@@ -14,4 +14,16 @@ export const exerciseTypes: Record<AdminExerciseType, { name: string; explanatio
     name: 'Situação → sinal',
     explanation: 'O aluno lê uma situação do dia a dia e escolhe o sinal que responde a ela.',
   },
+  match_pairs: {
+    name: 'Ligar pares',
+    explanation: 'O aluno liga cada sinal ao nome dele. Os nomes são embaralhados no app.',
+  },
+  fingerspelling: {
+    name: 'Soletração',
+    explanation: 'O aluno lê uma palavra (ou número) e toca nos sinais dela, um por letra.',
+  },
+  handshape: {
+    name: 'Mesma mão',
+    explanation: 'O aluno vê um sinal e escolhe outro feito com a mesma configuração de mão.',
+  },
 };

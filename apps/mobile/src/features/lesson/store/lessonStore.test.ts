@@ -5,6 +5,7 @@ import { prefetchImages } from '@/shared/lib/prefetchImages';
 
 import { getLesson } from '../api/getLesson';
 import { mockLesson } from '../api/lessonFixtures';
+import { correctAnswer, wrongAnswer } from '../testing/answers';
 import { useCompletionStore } from './completionStore';
 import { useLessonStore } from './lessonStore';
 
@@ -23,7 +24,7 @@ const lesson = mockLesson('saudacoes-bom-dia');
 function correctAnswerFor(index: number) {
   const exercise = lesson.exercises[index];
   if (!exercise) throw new Error(`no exercise at ${index}`);
-  return { type: exercise.type, optionId: exercise.correctOptionId };
+  return correctAnswer(exercise);
 }
 
 async function startPlaying() {
@@ -143,6 +144,15 @@ describe('answering', () => {
     expect(useLessonStore.getState().check()).toBeNull();
   });
 
+  it('does not check an answer the learner undid', async () => {
+    await startPlaying();
+
+    useLessonStore.getState().select(correctAnswerFor(0));
+    useLessonStore.getState().select(null);
+
+    expect(useLessonStore.getState().check()).toBeNull();
+  });
+
   it('keeps the checked answer when the learner taps another option', async () => {
     await startPlaying();
     const answer = correctAnswerFor(0);
@@ -190,9 +200,7 @@ describe('advance', () => {
 describe('submit', () => {
   function answerAll(wrongIndexes: number[] = []) {
     lesson.exercises.forEach((exercise, index) => {
-      const answer = wrongIndexes.includes(index)
-        ? { type: exercise.type, optionId: 'wrong-option' }
-        : correctAnswerFor(index);
+      const answer = wrongIndexes.includes(index) ? wrongAnswer(exercise) : correctAnswerFor(index);
       useLessonStore.getState().select(answer);
       useLessonStore.getState().check();
       useLessonStore.getState().advance();
@@ -215,10 +223,7 @@ describe('submit', () => {
         idempotencyKey,
         answers: lesson.exercises.map((exercise, index) => ({
           exerciseId: exercise.id,
-          answer:
-            index === 1
-              ? { type: exercise.type, optionId: 'wrong-option' }
-              : correctAnswerFor(index),
+          answer: index === 1 ? wrongAnswer(exercise) : correctAnswerFor(index),
         })),
         localDate: '2026-03-15',
       },

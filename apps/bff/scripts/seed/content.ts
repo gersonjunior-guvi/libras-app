@@ -4,11 +4,12 @@ import {
   SignImage,
   StudyGuide,
   type SignImageSequence,
-  type SignToWordExercise,
   type StudyBlock,
   type StudyPage,
-  type WordToSignExercise,
 } from '@libras/contracts';
+
+import { buildExercise, shownSignIds } from '../../src/modules/authoring/domain/CmsExercise';
+import { ALPHABET_LESSONS } from './alphabetUnit';
 
 // Seed content for the development project. Only "Alfabeto e numerais" has lessons; the
 // other units get theirs when each one is planned.
@@ -54,8 +55,6 @@ export interface SeedStudy {
   pages: StudyPage[];
 }
 
-const OPTIONS_PER_EXERCISE = 4;
-
 // Signs whose picture is already in the public `signs` bucket of the development project, as
 // `<sign id>.webp`. The same files ship with the app (apps/mobile/assets/images/hand-signs).
 // Only single-frame signs so far, so the file has no frame number.
@@ -71,8 +70,7 @@ const UPLOADED_SIGNS = new Set([
   'number-3',
   'number-4',
 ]);
-const SIGNS_BUCKET_URL =
-  'https://smbrmnevkdqpxkparxon.supabase.co/storage/v1/object/public/signs';
+const SIGNS_BUCKET_URL = 'https://smbrmnevkdqpxkparxon.supabase.co/storage/v1/object/public/signs';
 
 // The others have no picture yet. `.invalid` never resolves (RFC 2606), so the app shows its
 // placeholder with the alt text, as it does with its own mocks.
@@ -166,53 +164,10 @@ function imagesOf(sign: SeedSign): SignImageSequence {
   );
 }
 
-// The distractors are the next signs of the same lesson, so they are signs the learner is
-// studying right now. The correct option moves around so it is not always in one spot.
-function optionsFor(target: number, lessonSigns: readonly SeedSign[]): SeedSign[] {
-  const others = Array.from(
-    { length: OPTIONS_PER_EXERCISE - 1 },
-    (_, offset) => lessonSigns[(target + offset + 1) % lessonSigns.length],
-  ).filter((sign) => sign !== undefined);
-  const correct = lessonSigns[target];
-  if (!correct || others.length < OPTIONS_PER_EXERCISE - 1) {
-    throw new Error(`A lesson needs at least ${OPTIONS_PER_EXERCISE} signs`);
-  }
-
-  const slot = target % OPTIONS_PER_EXERCISE;
-  return [...others.slice(0, slot), correct, ...others.slice(slot)];
-}
-
-function signToWord(lessonId: string, target: SeedSign, options: SeedSign[]): SignToWordExercise {
-  return {
-    id: `${lessonId}:sign_to_word:${target.id}`,
-    type: 'sign_to_word',
-    images: imagesOf(target),
-    options: options.map((sign) => ({ id: sign.id, label: sign.label })),
-    correctOptionId: target.id,
-  };
-}
-
-function wordToSign(lessonId: string, target: SeedSign, options: SeedSign[]): WordToSignExercise {
-  return {
-    id: `${lessonId}:word_to_sign:${target.id}`,
-    type: 'word_to_sign',
-    word: target.label,
-    options: options.map((sign) => ({ id: sign.id, images: imagesOf(sign) })),
-    correctOptionId: target.id,
-  };
-}
-
-// Every sign of the lesson is recognized first (sign → word) and then produced (word → sign).
-function exercisesFor(lessonId: string, signIds: readonly string[]): Exercise[] {
-  const lessonSigns = signIds.map(findSign);
-  const recognize = lessonSigns.map((sign, index) =>
-    signToWord(lessonId, sign, optionsFor(index, lessonSigns)),
-  );
-  const produce = lessonSigns.map((sign, index) =>
-    wordToSign(lessonId, sign, optionsFor(index, lessonSigns)),
-  );
-  return [...recognize, ...produce];
-}
+// The signs in the shape the CMS uses to build an exercise.
+const cmsSignsById = new Map(
+  signs.map(({ imagePaths, ...sign }) => [sign.id, { ...sign, imageUrls: imagePaths }]),
+);
 
 const COURSE = { id: 'libras-iniciante', title: 'Libras para iniciantes', position: 1 };
 
@@ -223,20 +178,6 @@ const UNIT_TITLES = [
   ['familia-e-parentes', 'Família e parentes'],
   ['conversa-1', 'Conversa 1'],
 ] as const;
-
-const letters = (list: string) => list.split('').map((letter) => `letter-${letter.toLowerCase()}`);
-const numbers = (from: number, to: number) =>
-  Array.from({ length: to - from + 1 }, (_, index) => `number-${from + index}`);
-
-const ALPHABET_LESSONS = [
-  { id: 'alfabeto-vogais', title: 'Vogais', signIds: letters('AEIOU') },
-  { id: 'alfabeto-b-g', title: 'B a G', signIds: letters('BCDFG') },
-  { id: 'alfabeto-h-m', title: 'H a M', signIds: letters('HJKLM') },
-  { id: 'alfabeto-n-s', title: 'N a S', signIds: letters('NPQRS') },
-  { id: 'alfabeto-t-z', title: 'T a Z', signIds: letters('TVWXYZ') },
-  { id: 'numeros-0-5', title: '0 a 5', signIds: numbers(0, 5) },
-  { id: 'numeros-6-10', title: '6 a 10', signIds: numbers(6, 10) },
-];
 
 // Validates every lesson with the same schemas the BFF serves, so the seed can never hold
 // an exercise the app cannot render.
@@ -255,13 +196,14 @@ export function buildSeedContent(): SeedContent {
     position: index + 1,
   }));
 
-  const exercises = ALPHABET_LESSONS.flatMap(({ id, title, signIds }) => {
-    const bundle = LessonBundle.parse({ id, title, exercises: exercisesFor(id, signIds) });
-    return bundle.exercises.map((exercise, index) => ({
-      lessonId: id,
+  const exercises = ALPHABET_LESSONS.flatMap(({ id: lessonId, title, exercises: planned }) => {
+    const built = planned.map(({ id, fields }) => buildExercise(id, fields, cmsSignsById));
+    const bundle = LessonBundle.parse({ id: lessonId, title, exercises: built });
+    return planned.map(({ fields }, index) => ({
+      lessonId,
       position: index + 1,
-      payload: Exercise.parse(exercise),
-      signIds: signIdsOf(exercise),
+      payload: Exercise.parse(bundle.exercises[index]),
+      signIds: shownSignIds(fields),
     }));
   });
 
@@ -373,9 +315,4 @@ function buildStudies(): SeedStudy[] {
     }
     return { ...study, pages: StudyGuide.parse(study).pages };
   });
-}
-
-// Option ids are sign ids, so the options list every sign the exercise shows.
-function signIdsOf(exercise: Exercise): string[] {
-  return exercise.options.map((option) => option.id);
 }

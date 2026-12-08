@@ -3,6 +3,7 @@ import type { CompleteLessonRequest } from '@libras/contracts';
 import { ApiError } from '@/shared/api/client';
 import { getMockStats, resetMockServer } from '@/shared/api/mockServer';
 
+import { correctAnswer, wrongAnswer } from '../testing/answers';
 import { mockGetLesson, mockLesson, mockSubmitSession, simulateNetwork } from './lessonFixtures';
 
 const lesson = mockLesson('saudacoes-bom-dia');
@@ -15,13 +16,7 @@ function session(idempotencyKey: string, wrong = 0): CompleteLessonRequest {
     idempotencyKey,
     answers: lesson.exercises.map((exercise, index) => ({
       exerciseId: exercise.id,
-      answer: {
-        type: exercise.type,
-        optionId:
-          index < wrong
-            ? (exercise.options.find((option) => option.id !== exercise.correctOptionId)?.id ?? '')
-            : exercise.correctOptionId,
-      },
+      answer: index < wrong ? wrongAnswer(exercise) : correctAnswer(exercise),
     })),
     localDate: '2026-03-14',
   };
@@ -59,13 +54,15 @@ describe('mockGetLesson', () => {
     expect((await resolveGetLesson('saudacoes-bom-dia')).id).toBe('saudacoes-bom-dia');
   });
 
-  it('mixes 6 to 8 sign_to_word and word_to_sign exercises', async () => {
+  it('mixes every exercise type in 6 to 8 exercises', async () => {
     const { exercises } = await resolveGetLesson('saudacoes-bom-dia');
     const types = new Set(exercises.map((exercise) => exercise.type));
 
     expect(exercises.length).toBeGreaterThanOrEqual(6);
     expect(exercises.length).toBeLessThanOrEqual(8);
-    expect(types).toEqual(new Set(['sign_to_word', 'word_to_sign']));
+    expect(types).toEqual(
+      new Set(['sign_to_word', 'word_to_sign', 'match_pairs', 'fingerspelling', 'handshape']),
+    );
   });
 });
 

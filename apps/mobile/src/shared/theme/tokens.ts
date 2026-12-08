@@ -270,6 +270,14 @@ export const sizes = {
   weekMark: 30,
   // Largest frame of a sign shown on its own, so a single picture does not fill the screen.
   signFrameMax: 200,
+  // Signs of the exercises that show several at once: a row of pairs, an option of a tall
+  // exercise, the sign a handshape exercise asks about and one letter of a spelled word.
+  matchSignFrame: 64,
+  optionSignFrame: 92,
+  handshapeFrame: 112,
+  spellingSlot: 72,
+  // How far the verdict sheet goes over the exercise, above the "Verificar" button.
+  verdictRoom: 140,
   // A letter or number opened from the alphabet grid.
   handSignFrame: 140,
   // Initials of the learner on the settings profile card.

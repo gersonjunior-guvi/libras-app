@@ -1,5 +1,11 @@
+import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, ZoomIn } from 'react-native-reanimated';
+import Animated, {
+  FadeIn,
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+} from 'react-native-reanimated';
 
 import { colors, duration, radius, sizes, type ColorToken } from '@/shared/theme';
 import { Medal } from '@/shared/ui';
@@ -44,6 +50,16 @@ function pieceStyle({ x, y, color, angle }: Piece) {
 // around it.
 // Purely decorative; the screen's text says the lesson is done.
 export function RewardBurst() {
+  const scale = useSharedValue(0);
+  const zoom = useAnimatedStyle(() => ({ transform: [{ scale: scale.get() }] }));
+
+  // Not a `ZoomIn` entering animation: on Android it stays frozen at scale 0 when the screen
+  // re-renders before it ends (the lesson is saved meanwhile), and the check never shows.
+  // The spring follows the system's reduced motion setting, jumping straight to full size.
+  useEffect(() => {
+    scale.set(withSpring(1));
+  }, [scale]);
+
   return (
     <View
       style={styles.area}
@@ -57,7 +73,7 @@ export function RewardBurst() {
           style={[styles.piece, pieceStyle(piece)]}
         />
       ))}
-      <Animated.View entering={ZoomIn.springify()}>
+      <Animated.View style={zoom}>
         <Medal icon="check" tone="success" size="xl" />
       </Animated.View>
     </View>
