@@ -38,6 +38,12 @@ const signs = {
   casa: sequence('casa', ['Mãos abertas unidas pelas pontas, formando um telhado']),
 } satisfies Record<string, SignImageSequence>;
 
+const letter = (label: string) => ({
+  id: `letter-${label.toLowerCase()}`,
+  label,
+  images: sequence(`letter-${label.toLowerCase()}`, ['Mão formando uma letra do alfabeto manual']),
+});
+
 export function mockLesson(lessonId: string): LessonBundle {
   return {
     id: lessonId,
@@ -92,28 +98,28 @@ export function mockLesson(lessonId: string): LessonBundle {
         correctOptionId: 'tchau',
       },
       {
-        id: 'ex-oi-sinal',
-        type: 'word_to_sign',
-        word: 'Oi',
-        options: [
-          { id: 'oi', images: signs.oi },
-          { id: 'tchau', images: signs.tchau },
-          { id: 'agua', images: signs.agua },
-          { id: 'bom-dia', images: signs.bomDia },
+        id: 'ex-pares',
+        type: 'match_pairs',
+        pairs: [
+          { id: 'oi', label: 'Oi', images: signs.oi },
+          { id: 'obrigado', label: 'Obrigado', images: signs.obrigado },
+          { id: 'agua', label: 'Água', images: signs.agua },
+          { id: 'casa', label: 'Casa', images: signs.casa },
         ],
-        correctOptionId: 'oi',
       },
       {
-        id: 'ex-obrigado-sinal',
-        type: 'sign_to_word',
-        images: signs.obrigado,
-        options: [
-          { id: 'por-favor', label: 'Por favor' },
-          { id: 'bom-dia', label: 'Bom dia' },
-          { id: 'obrigado', label: 'Obrigado' },
-          { id: 'casa', label: 'Casa' },
-        ],
-        correctOptionId: 'obrigado',
+        id: 'ex-soletrar-oi',
+        type: 'fingerspelling',
+        word: 'OI',
+        options: ['U', 'I', 'A', 'O', 'E'].map(letter),
+        correctOptionIds: ['letter-o', 'letter-i'],
+      },
+      {
+        id: 'ex-mao-j',
+        type: 'handshape',
+        sign: letter('J'),
+        options: ['L', 'I', 'M', 'B'].map(letter),
+        correctOptionId: 'letter-i',
       },
       {
         id: 'ex-por-favor',

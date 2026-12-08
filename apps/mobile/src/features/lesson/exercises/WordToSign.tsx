@@ -4,15 +4,12 @@ import { spacing } from '@/shared/theme';
 import { AppText } from '@/shared/ui';
 
 import { SignSequence } from '../components/SignSequence';
-import { lessonGutter } from './layout';
+import { lessonGutter, optionGap, optionPadding } from './layout';
 import { OptionCard } from './OptionCard';
 import { optionState } from './optionState';
 import type { ExerciseProps } from './types';
 
 const columns = 2;
-const cardPadding = spacing.xl;
-// Wide enough for the rings of two marked signs side by side.
-const gridGap = spacing['4xl'];
 
 // "Qual destes sinais significa BOM DIA?": a 2×2 grid of signs. The options carry no word,
 // which would give the answer away; screen readers hear each sign's alt text instead.
@@ -23,7 +20,7 @@ export function WordToSign({
   onAnswerChange,
 }: ExerciseProps<'word_to_sign'>) {
   const { width } = useWindowDimensions();
-  const cardWidth = (width - lessonGutter * 2 - gridGap * (columns - 1)) / columns;
+  const cardWidth = (width - lessonGutter * 2 - optionGap * (columns - 1)) / columns;
   const context = { chosenId: answer?.optionId, correctId: exercise.correctOptionId, checked };
 
   return (
@@ -44,7 +41,7 @@ export function WordToSign({
               disabled={checked}
               onPress={() => onAnswerChange({ type: 'word_to_sign', optionId: option.id })}
             >
-              <SignSequence images={option.images} width={cardWidth - cardPadding * 2} />
+              <SignSequence images={option.images} width={cardWidth - optionPadding * 2} />
             </OptionCard>
           </View>
         ))}
@@ -66,6 +63,6 @@ const styles = StyleSheet.create({
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: gridGap,
+    gap: optionGap,
   },
 });

@@ -9,5 +9,6 @@ export type ExerciseProps<T extends ExerciseType = ExerciseType> = {
   answer: AnswerOf<T> | null;
   /** After checking, the exercise shows what was right and wrong and stops taking input. */
   checked: boolean;
-  onAnswerChange: (answer: AnswerOf<T>) => void;
+  /** Null while the answer is incomplete, such as a word with letters missing. */
+  onAnswerChange: (answer: AnswerOf<T> | null) => void;
 };

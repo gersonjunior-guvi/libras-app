@@ -1,6 +1,9 @@
 import type { ExerciseType } from '@libras/contracts';
 import type { ComponentType } from 'react';
 
+import { Fingerspelling } from './Fingerspelling';
+import { Handshape } from './Handshape';
+import { MatchPairs } from './MatchPairs';
 import { SignToWord } from './SignToWord';
 import type { ExerciseProps } from './types';
 import { WordToSign } from './WordToSign';
@@ -10,4 +13,7 @@ import { WordToSign } from './WordToSign';
 export const exerciseComponents: { [T in ExerciseType]: ComponentType<ExerciseProps<T>> } = {
   sign_to_word: SignToWord,
   word_to_sign: WordToSign,
+  match_pairs: MatchPairs,
+  fingerspelling: Fingerspelling,
+  handshape: Handshape,
 };

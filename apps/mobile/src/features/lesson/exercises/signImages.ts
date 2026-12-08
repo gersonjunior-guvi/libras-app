@@ -7,6 +7,11 @@ export function exerciseImages(exercise: Exercise): SignImage[] {
     case 'sign_to_word':
       return exercise.images;
     case 'word_to_sign':
+    case 'fingerspelling':
       return exercise.options.flatMap((option) => option.images);
+    case 'match_pairs':
+      return exercise.pairs.flatMap((pair) => pair.images);
+    case 'handshape':
+      return [exercise.sign, ...exercise.options].flatMap((sign) => sign.images);
   }
 }

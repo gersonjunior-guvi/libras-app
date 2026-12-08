@@ -51,6 +51,7 @@ src/
 
 * Cada tipo de exercício é um componente em `features/lesson/exercises/`, registrado no registry `Record<ExerciseType, ComponentType<ExerciseProps>>`.
 * Para adicionar um tipo: criar o schema em `contracts`, criar o componente e registrá-lo. O player da lição não deve ser alterado.
+* Exercícios de resposta composta (`match_pairs`, `fingerspelling`) guardam a resposta incompleta no próprio componente e chamam `onAnswerChange(null)` até ela ficar completa: é o que mantém o "Verificar" desabilitado.
 * A correção local serve apenas para feedback imediato. O resultado oficial vem do BFF.
 
 ## Fluxo da lição
