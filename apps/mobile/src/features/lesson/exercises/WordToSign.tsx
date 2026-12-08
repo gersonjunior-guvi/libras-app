@@ -1,68 +1,22 @@
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
-
-import { spacing } from '@/shared/theme';
-import { AppText } from '@/shared/ui';
-
-import { SignSequence } from '../components/SignSequence';
-import { lessonGutter, optionGap, optionPadding } from './layout';
-import { OptionCard } from './OptionCard';
-import { optionState } from './optionState';
+import { SignChoice } from './SignChoice';
 import type { ExerciseProps } from './types';
 
-const columns = 2;
-
-// "Qual destes sinais significa BOM DIA?": a 2×2 grid of signs. The options carry no word,
-// which would give the answer away; screen readers hear each sign's alt text instead.
+// "Qual destes sinais significa BOM DIA?"
 export function WordToSign({
   exercise,
   answer,
   checked,
   onAnswerChange,
 }: ExerciseProps<'word_to_sign'>) {
-  const { width } = useWindowDimensions();
-  const cardWidth = (width - lessonGutter * 2 - optionGap * (columns - 1)) / columns;
-  const context = { chosenId: answer?.optionId, correctId: exercise.correctOptionId, checked };
-
   return (
-    <View style={styles.container}>
-      <View style={styles.prompt}>
-        <AppText variant="kicker">Escolha o sinal</AppText>
-        <AppText variant="heading" accessibilityRole="header">
-          {`Qual destes sinais significa ${exercise.word.toLocaleUpperCase('pt-BR')}?`}
-        </AppText>
-      </View>
-      <View style={styles.grid}>
-        {exercise.options.map((option, index) => (
-          <View key={option.id} style={{ width: cardWidth }}>
-            <OptionCard
-              sign
-              state={optionState(option.id, context)}
-              accessibilityLabel={`Opção ${index + 1}: ${option.images.map((image) => image.alt).join(', ')}`}
-              disabled={checked}
-              onPress={() => onAnswerChange({ type: 'word_to_sign', optionId: option.id })}
-            >
-              <SignSequence images={option.images} width={cardWidth - optionPadding * 2} />
-            </OptionCard>
-          </View>
-        ))}
-      </View>
-      <AppText variant="caption" align="center">
-        Toque em um sinal e depois em Verificar
-      </AppText>
-    </View>
+    <SignChoice
+      kicker="Escolha o sinal"
+      heading={`Qual destes sinais significa ${exercise.word.toLocaleUpperCase('pt-BR')}?`}
+      options={exercise.options}
+      correctOptionId={exercise.correctOptionId}
+      chosenId={answer?.optionId}
+      checked={checked}
+      onChoose={(optionId) => onAnswerChange({ type: 'word_to_sign', optionId })}
+    />
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    gap: spacing['2xl'],
-  },
-  prompt: {
-    gap: spacing.xs,
-  },
-  grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: optionGap,
-  },
-});

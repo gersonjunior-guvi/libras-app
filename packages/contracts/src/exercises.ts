@@ -49,6 +49,19 @@ export const WordToSignExercise = z
   .superRefine(ensureCorrectOptionExists);
 export type WordToSignExercise = z.infer<typeof WordToSignExercise>;
 
+// A situation ("Você esbarrou em alguém...") and the sign that answers it. The options are
+// signs, as in word_to_sign, but the prompt never names the answer.
+export const DialogueCompletionExercise = z
+  .object({
+    id: z.string().min(1),
+    type: z.literal('dialogue_completion'),
+    prompt: z.string().min(1),
+    options: z.array(z.object({ id: z.string().min(1), images: SignImageSequence })).min(2),
+    correctOptionId: z.string().min(1),
+  })
+  .superRefine(ensureCorrectOptionExists);
+export type DialogueCompletionExercise = z.infer<typeof DialogueCompletionExercise>;
+
 const LabeledSign = z.object({
   id: z.string().min(1),
   label: z.string().min(1),
@@ -104,6 +117,7 @@ export type HandshapeExercise = z.infer<typeof HandshapeExercise>;
 export const Exercise = z.discriminatedUnion('type', [
   SignToWordExercise,
   WordToSignExercise,
+  DialogueCompletionExercise,
   MatchPairsExercise,
   FingerspellingExercise,
   HandshapeExercise,
@@ -124,6 +138,12 @@ export const WordToSignAnswer = z.object({
   optionId: z.string().min(1),
 });
 export type WordToSignAnswer = z.infer<typeof WordToSignAnswer>;
+
+export const DialogueCompletionAnswer = z.object({
+  type: z.literal('dialogue_completion'),
+  optionId: z.string().min(1),
+});
+export type DialogueCompletionAnswer = z.infer<typeof DialogueCompletionAnswer>;
 
 // Every link the learner made; both ids are ids of `pairs`.
 export const MatchPairsAnswer = z.object({
@@ -151,6 +171,7 @@ export type HandshapeAnswer = z.infer<typeof HandshapeAnswer>;
 export const ExerciseAnswer = z.discriminatedUnion('type', [
   SignToWordAnswer,
   WordToSignAnswer,
+  DialogueCompletionAnswer,
   MatchPairsAnswer,
   FingerspellingAnswer,
   HandshapeAnswer,

@@ -39,6 +39,14 @@ export function exerciseFields(exercise: Exercise): AdminExercise {
         signIds: idsOf(exercise.options),
         correctSignId: exercise.correctOptionId,
       };
+    case 'dialogue_completion':
+      return {
+        ...base,
+        type: exercise.type,
+        prompt: exercise.prompt,
+        signIds: idsOf(exercise.options),
+        correctSignId: exercise.correctOptionId,
+      };
     case 'match_pairs':
       return { ...base, type: exercise.type, signIds: idsOf(exercise.pairs) };
     case 'fingerspelling':
@@ -101,6 +109,14 @@ export function buildExercise(
         options: options.map((sign) => ({ id: sign.id, images: imagesOf(sign) })),
         correctOptionId: fields.correctSignId,
       });
+    case 'dialogue_completion':
+      return Exercise.parse({
+        id,
+        type: fields.type,
+        prompt: fields.prompt,
+        options: options.map((sign) => ({ id: sign.id, images: imagesOf(sign) })),
+        correctOptionId: fields.correctSignId,
+      });
     case 'match_pairs':
       return Exercise.parse({ id, type: fields.type, pairs: options.map(labeledSign) });
     case 'fingerspelling':
@@ -140,6 +156,14 @@ export function withSign(exercise: Exercise, sign: CmsSign): Exercise {
       return Exercise.parse({
         ...exercise,
         word: exercise.correctOptionId === sign.id ? sign.label : exercise.word,
+        options: exercise.options.map((option) =>
+          option.id === sign.id ? { ...option, images: imagesOf(sign) } : option,
+        ),
+      });
+    case 'dialogue_completion':
+      // The prompt never names a sign, so only the images change.
+      return Exercise.parse({
+        ...exercise,
         options: exercise.options.map((option) =>
           option.id === sign.id ? { ...option, images: imagesOf(sign) } : option,
         ),

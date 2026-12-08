@@ -10,6 +10,10 @@ export const exerciseTypes: Record<AdminExerciseType, { name: string; explanatio
     name: 'Palavra → sinal',
     explanation: 'O aluno lê o nome da resposta certa e escolhe o sinal entre as opções.',
   },
+  dialogue_completion: {
+    name: 'Situação → sinal',
+    explanation: 'O aluno lê uma situação do dia a dia e escolhe o sinal que responde a ela.',
+  },
   match_pairs: {
     name: 'Ligar pares',
     explanation: 'O aluno liga cada sinal ao nome dele. Os nomes são embaralhados no app.',

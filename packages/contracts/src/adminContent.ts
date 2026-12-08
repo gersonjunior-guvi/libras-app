@@ -121,6 +121,7 @@ export type SignImageUploadResponse = z.infer<typeof SignImageUploadResponse>;
 export const AdminExerciseType = z.enum([
   'sign_to_word',
   'word_to_sign',
+  'dialogue_completion',
   'match_pairs',
   'fingerspelling',
   'handshape',
@@ -130,6 +131,7 @@ export type AdminExerciseType = z.infer<typeof AdminExerciseType>;
 // What fits on the app's screen: a 2 × 2 grid, four rows of pairs, or a keyboard of six signs.
 export const EXERCISE_MIN_OPTIONS = 2;
 export const EXERCISE_MAX_OPTIONS = 4;
+export const EXERCISE_PROMPT_MAX_LENGTH = 200;
 export const FINGERSPELLING_MAX_OPTIONS = 6;
 export const FINGERSPELLING_MIN_LETTERS = 2;
 export const FINGERSPELLING_MAX_LETTERS = 8;
@@ -153,6 +155,12 @@ const ExerciseFields = z.discriminatedUnion('type', [
   z.object({ type: z.literal('sign_to_word'), ...ChoiceFields }),
   // Shows the label and asks for the sign.
   z.object({ type: z.literal('word_to_sign'), ...ChoiceFields }),
+  // Describes a situation (`prompt`, which never names the answer) and asks for the sign.
+  z.object({
+    type: z.literal('dialogue_completion'),
+    prompt: z.string().trim().min(1).max(EXERCISE_PROMPT_MAX_LENGTH),
+    ...ChoiceFields,
+  }),
   // Every sign is linked to its own label, so there is no answer to choose.
   z.object({ type: z.literal('match_pairs'), signIds: optionSignIds(EXERCISE_MAX_OPTIONS) }),
   z.object({

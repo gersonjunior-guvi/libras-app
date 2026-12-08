@@ -5,6 +5,7 @@ export function correctAnswer(exercise: Exercise): ExerciseAnswer {
   switch (exercise.type) {
     case 'sign_to_word':
     case 'word_to_sign':
+    case 'dialogue_completion':
     case 'handshape':
       return { type: exercise.type, optionId: exercise.correctOptionId };
     case 'match_pairs':
@@ -21,6 +22,7 @@ export function wrongAnswer({ type }: Exercise): ExerciseAnswer {
   switch (type) {
     case 'sign_to_word':
     case 'word_to_sign':
+    case 'dialogue_completion':
     case 'handshape':
       return { type, optionId: 'wrong-option' };
     case 'match_pairs':

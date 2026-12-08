@@ -9,6 +9,7 @@ function answeredSignIds(fields: SaveExerciseRequest): string[] {
   switch (fields.type) {
     case 'sign_to_word':
     case 'word_to_sign':
+    case 'dialogue_completion':
       return [fields.correctSignId];
     case 'match_pairs':
       return fields.signIds;

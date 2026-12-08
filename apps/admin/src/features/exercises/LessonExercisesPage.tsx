@@ -29,6 +29,8 @@ function promptOf(exercise: AdminExercise, labelOf: (signId: string) => string):
       return `Mostra o sinal de “${labelOf(exercise.correctSignId)}” e pede o nome`;
     case 'word_to_sign':
       return `Mostra a palavra “${labelOf(exercise.correctSignId)}” e pede o sinal`;
+    case 'dialogue_completion':
+      return `“${exercise.prompt}” Resposta: “${labelOf(exercise.correctSignId)}”`;
     case 'match_pairs':
       return 'Pede para ligar cada sinal ao nome dele';
     case 'fingerspelling':

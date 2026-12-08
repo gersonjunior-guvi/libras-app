@@ -72,7 +72,7 @@ Apresenta um sinal antes dos exercícios.
 ### 7. Exercício: múltipla escolha
 "Qual destes sinais significa BOM DIA?" O usuário escolhe uma das 4 imagens de sinal.
 **Componentes:** `Header`, kicker, pergunta `heading` com destaque em accent, grade 2×2 (ou lista) de `Card` tocáveis com `SignSketch` + rótulo. Os estados são padrão, acerto (success) e erro (danger). Depois da resposta, abre o `BottomSheet` de veredito.
-Corresponde a `sign_to_word`/`word_to_sign` em `contracts`.
+Corresponde a `sign_to_word`/`word_to_sign` em `contracts`. O `dialogue_completion` usa a mesma grade, com uma situação no lugar da pergunta ("Você esbarrou sem querer em alguém. Qual sinal você faz?").
 
 ### 8. Exercício: pareamento
 Ligar 4 sinais às 4 palavras.

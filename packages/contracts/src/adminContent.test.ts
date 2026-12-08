@@ -47,6 +47,17 @@ describe('exercise contracts', () => {
     expect(SaveExerciseRequest.safeParse({ ...exercise, correctSignId: 'z' }).success).toBe(false);
   });
 
+  it('asks for a situation only in dialogue_completion', () => {
+    const dialogue = { ...exercise, type: 'dialogue_completion' };
+    expect(SaveExerciseRequest.safeParse(dialogue).success).toBe(false);
+    expect(SaveExerciseRequest.safeParse({ ...dialogue, prompt: '   ' }).success).toBe(false);
+    expect(
+      SaveExerciseRequest.safeParse({ ...dialogue, prompt: ' Você esbarrou em alguém. ' }).data,
+    ).toMatchObject({ prompt: 'Você esbarrou em alguém.' });
+    // Other types have no situation: a stray prompt is dropped, like any unknown field.
+    expect(SaveExerciseRequest.parse({ ...exercise, prompt: 'Oi?' })).not.toHaveProperty('prompt');
+  });
+
   it('refuses a type the CMS does not edit', () => {
     expect(SaveExerciseRequest.safeParse({ ...exercise, type: 'video_quiz' }).success).toBe(false);
   });

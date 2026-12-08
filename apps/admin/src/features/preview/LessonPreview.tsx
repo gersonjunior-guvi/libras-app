@@ -58,7 +58,7 @@ function ChoiceScreen({
   exercise,
   checked,
   onAnswer,
-}: ScreenProps<ExerciseOf<'sign_to_word' | 'word_to_sign' | 'handshape'>>) {
+}: ScreenProps<ExerciseOf<'sign_to_word' | 'word_to_sign' | 'dialogue_completion' | 'handshape'>>) {
   const [chosen, setChosen] = useState<string | null>(null);
   const optionProps = (id: string) => ({
     type: 'button' as const,
@@ -90,12 +90,16 @@ function ChoiceScreen({
 
   return (
     <>
-      {exercise.type === 'word_to_sign' ? (
+      {exercise.type === 'word_to_sign' && (
         <Prompt kicker="Escolha o sinal">
           Qual destes sinais significa{' '}
           <span className="text-accent">{exercise.word.toLocaleUpperCase('pt-BR')}</span>?
         </Prompt>
-      ) : (
+      )}
+      {exercise.type === 'dialogue_completion' && (
+        <Prompt kicker="Complete o diálogo">{exercise.prompt}</Prompt>
+      )}
+      {exercise.type === 'handshape' && (
         <>
           <Prompt kicker="Compare as mãos">
             Qual destes sinais usa a mesma mão de {exercise.sign.label}?
@@ -232,6 +236,7 @@ function ExerciseScreen({ exercise, ...props }: ScreenProps) {
   switch (exercise.type) {
     case 'sign_to_word':
     case 'word_to_sign':
+    case 'dialogue_completion':
     case 'handshape':
       return <ChoiceScreen exercise={exercise} {...props} />;
     case 'match_pairs':

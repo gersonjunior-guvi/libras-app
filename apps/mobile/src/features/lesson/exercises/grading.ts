@@ -6,6 +6,7 @@ export function gradeAnswer(exercise: Exercise, answer: ExerciseAnswer): boolean
   switch (exercise.type) {
     case 'sign_to_word':
     case 'word_to_sign':
+    case 'dialogue_completion':
     case 'handshape':
       return answer.type === exercise.type && answer.optionId === exercise.correctOptionId;
     case 'match_pairs':
