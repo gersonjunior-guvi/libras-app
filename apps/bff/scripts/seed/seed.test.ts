@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 
 import { describe, expect, it } from 'vitest';
 
+import { ALPHABET_LESSONS } from './alphabetUnit';
 import { buildSeedContent } from './content';
 import { renderSeedSql, SEED_FILE } from './seedSql';
 
@@ -19,7 +20,7 @@ describe('seed content', () => {
   });
 
   it('teaches every letter and the numbers 0 to 10', () => {
-    const taught = new Set(content.exercises.map(({ payload }) => payload.correctOptionId));
+    const taught = new Set(ALPHABET_LESSONS.flatMap((lesson) => lesson.signIds));
     expect(taught).toEqual(new Set(content.signs.map((sign) => sign.id)));
     expect(content.signs).toHaveLength(26 + 11);
   });
