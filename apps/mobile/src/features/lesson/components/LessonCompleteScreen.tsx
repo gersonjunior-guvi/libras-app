@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import Animated, {
   Easing,
-  FadeInDown,
+  FadeIn,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
@@ -38,7 +38,10 @@ import {
 import { RewardBurst } from './RewardBurst';
 import { StreakResultCard } from './StreakResultCard';
 
-const enter = (step: number) => FadeInDown.delay(step * duration.stagger);
+// Only opacity: an entering animation that moves or scales stays frozen at its first frame
+// on Android when the screen re-renders before it ends (the BFF answering adds the streak
+// tile), which left the stats overlapping the card below them.
+const enter = (step: number) => FadeIn.delay(step * duration.stagger);
 
 export function LessonCompleteScreen() {
   const status = useCompletionStore((state) => state.status);
