@@ -1,6 +1,7 @@
 import type { ExerciseType } from '@libras/contracts';
 import type { ComponentType } from 'react';
 
+import { DialogueCompletion } from './DialogueCompletion';
 import { SignToWord } from './SignToWord';
 import type { ExerciseProps } from './types';
 import { WordToSign } from './WordToSign';
@@ -10,4 +11,5 @@ import { WordToSign } from './WordToSign';
 export const exerciseComponents: { [T in ExerciseType]: ComponentType<ExerciseProps<T>> } = {
   sign_to_word: SignToWord,
   word_to_sign: WordToSign,
+  dialogue_completion: DialogueCompletion,
 };

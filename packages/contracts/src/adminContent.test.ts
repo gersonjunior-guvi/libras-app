@@ -47,6 +47,16 @@ describe('exercise contracts', () => {
     expect(SaveExerciseRequest.safeParse({ ...exercise, correctSignId: 'z' }).success).toBe(false);
   });
 
+  it('asks for a situation only in dialogue_completion', () => {
+    const dialogue = { ...exercise, type: 'dialogue_completion' };
+    expect(SaveExerciseRequest.safeParse(dialogue).success).toBe(false);
+    expect(SaveExerciseRequest.safeParse({ ...dialogue, prompt: '   ' }).success).toBe(false);
+    expect(
+      SaveExerciseRequest.safeParse({ ...dialogue, prompt: ' Você esbarrou em alguém. ' }).data,
+    ).toMatchObject({ prompt: 'Você esbarrou em alguém.' });
+    expect(SaveExerciseRequest.safeParse({ ...exercise, prompt: 'Oi?' }).success).toBe(false);
+  });
+
   it('refuses a type the CMS does not edit', () => {
     expect(SaveExerciseRequest.safeParse({ ...exercise, type: 'handshape' }).success).toBe(false);
   });

@@ -7,6 +7,7 @@ export function exerciseImages(exercise: Exercise): SignImage[] {
     case 'sign_to_word':
       return exercise.images;
     case 'word_to_sign':
+    case 'dialogue_completion':
       return exercise.options.flatMap((option) => option.images);
   }
 }

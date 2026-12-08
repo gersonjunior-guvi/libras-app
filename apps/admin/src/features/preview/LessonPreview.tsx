@@ -78,15 +78,24 @@ function ExerciseScreen({
 
   return (
     <>
-      <div className="grid gap-1">
-        <p className="text-[12px] font-bold tracking-wide text-text-muted uppercase">
-          Escolha o sinal
-        </p>
-        <p className="text-xl font-bold">
-          Qual destes sinais significa{' '}
-          <span className="text-accent">{exercise.word.toLocaleUpperCase('pt-BR')}</span>?
-        </p>
-      </div>
+      {exercise.type === 'dialogue_completion' ? (
+        <div className="grid gap-1">
+          <p className="text-[12px] font-bold tracking-wide text-text-muted uppercase">
+            Complete o diálogo
+          </p>
+          <p className="text-xl font-bold">{exercise.prompt}</p>
+        </div>
+      ) : (
+        <div className="grid gap-1">
+          <p className="text-[12px] font-bold tracking-wide text-text-muted uppercase">
+            Escolha o sinal
+          </p>
+          <p className="text-xl font-bold">
+            Qual destes sinais significa{' '}
+            <span className="text-accent">{exercise.word.toLocaleUpperCase('pt-BR')}</span>?
+          </p>
+        </div>
+      )}
       <div className="grid grid-cols-2 gap-2">
         {exercise.options.map((option, index) => (
           <button

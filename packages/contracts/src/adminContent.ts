@@ -117,15 +117,16 @@ export type SignImageUploadResponse = z.infer<typeof SignImageUploadResponse>;
 
 // Exercises
 
-// The exercise types the CMS edits. Both show registered signs as options: sign_to_word
+// The exercise types the CMS edits. All show registered signs as options: sign_to_word
 // shows the correct sign and asks for its label; word_to_sign shows the label and asks for
-// the sign.
-export const AdminExerciseType = z.enum(['sign_to_word', 'word_to_sign']);
+// the sign; dialogue_completion describes a situation (`prompt`) and asks for the sign.
+export const AdminExerciseType = z.enum(['sign_to_word', 'word_to_sign', 'dialogue_completion']);
 export type AdminExerciseType = z.infer<typeof AdminExerciseType>;
 
 // The app lays the options out in a 2 × 2 grid.
 export const EXERCISE_MIN_OPTIONS = 2;
 export const EXERCISE_MAX_OPTIONS = 4;
+export const EXERCISE_PROMPT_MAX_LENGTH = 200;
 
 const ExerciseFields = {
   type: AdminExerciseType,
@@ -137,18 +138,34 @@ const ExerciseFields = {
     .refine((ids) => new Set(ids).size === ids.length, { message: 'Repeated sign' }),
   // One of `signIds`: the right answer.
   correctSignId: ContentId,
+  // The situation the learner answers with a sign. Only (and always) in dialogue_completion.
+  prompt: z.string().trim().min(1).max(EXERCISE_PROMPT_MAX_LENGTH).optional(),
 };
 
-function ensureCorrectSignIsAnOption(
-  exercise: { signIds: string[]; correctSignId: string },
+function ensureConsistentFields(
+  exercise: {
+    type: AdminExerciseType;
+    signIds: string[];
+    correctSignId: string;
+    prompt?: string | undefined;
+  },
   ctx: z.RefinementCtx,
 ): void {
-  if (exercise.signIds.includes(exercise.correctSignId)) return;
-  ctx.addIssue({
-    code: 'custom',
-    path: ['correctSignId'],
-    message: 'correctSignId must be one of signIds',
-  });
+  if (!exercise.signIds.includes(exercise.correctSignId)) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['correctSignId'],
+      message: 'correctSignId must be one of signIds',
+    });
+  }
+  const needsPrompt = exercise.type === 'dialogue_completion';
+  if (needsPrompt !== (exercise.prompt !== undefined)) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['prompt'],
+      message: needsPrompt ? 'prompt is required' : 'prompt is only for dialogue_completion',
+    });
+  }
 }
 
 export const AdminExercise = z
@@ -158,7 +175,7 @@ export const AdminExercise = z
     // The exercise exactly as the app receives it, for the preview.
     payload: Exercise,
   })
-  .superRefine(ensureCorrectSignIsAnOption);
+  .superRefine(ensureConsistentFields);
 export type AdminExercise = z.infer<typeof AdminExercise>;
 
 // GET /v1/admin/lessons/:lessonId/exercises — the lesson and its exercises in order.
@@ -171,9 +188,7 @@ export type AdminLessonExercisesResponse = z.infer<typeof AdminLessonExercisesRe
 // POST /v1/admin/lessons/:lessonId/exercises creates (at the end of the lesson); PUT
 // /v1/admin/exercises/:exerciseId replaces every field. The BFF copies the label and the
 // images of each sign into the exercise, as the app receives it.
-export const SaveExerciseRequest = z
-  .object(ExerciseFields)
-  .superRefine(ensureCorrectSignIsAnOption);
+export const SaveExerciseRequest = z.object(ExerciseFields).superRefine(ensureConsistentFields);
 export type SaveExerciseRequest = z.infer<typeof SaveExerciseRequest>;
 
 // Study groups and studies

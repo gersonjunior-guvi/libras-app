@@ -1,8 +1,8 @@
-import type { AdminSign } from '@libras/contracts';
+import type { AdminSign, SaveExerciseRequest } from '@libras/contracts';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { SequentialIdGenerator } from '../../../shared/application/SequentialIdGenerator';
-import { buildExercise, withSign } from '../domain/CmsExercise';
+import { buildExercise, exerciseFields, withSign } from '../domain/CmsExercise';
 import type { CmsSign } from '../domain/CmsSignRepository';
 import { InMemoryCmsExercises } from '../testing/InMemoryCmsExercises';
 import { InMemoryCmsSigns } from '../testing/InMemoryCmsSigns';
@@ -102,6 +102,31 @@ describe('withSign', () => {
     expect(updated).toMatchObject({ word: 'B' });
     expect(updated.type === 'word_to_sign' && updated.options[1]?.images[0]?.url).toBe(
       'https://x.test/a-v2.webp',
+    );
+  });
+});
+
+describe('dialogue_completion', () => {
+  const fields: SaveExerciseRequest = {
+    type: 'dialogue_completion',
+    signIds: ['oi', 'b'],
+    correctSignId: 'oi',
+    prompt: 'Alguém acena para você. Como responde?',
+  };
+
+  it('shows the situation and the signs, never the label of the answer', () => {
+    const exercise = buildExercise('d', fields, byId);
+    expect(exercise).toMatchObject({ prompt: fields.prompt, correctOptionId: 'oi' });
+    expect(JSON.stringify(exercise)).not.toContain('"Oi"');
+    expect(exerciseFields(exercise)).toMatchObject({ ...fields, id: 'd' });
+  });
+
+  it('updates the images of an edited sign and keeps the situation', () => {
+    const edited: CmsSign = { ...sign('b', 'B'), imageUrls: ['https://x.test/b-v2.webp'] };
+    const updated = withSign(buildExercise('d', fields, byId), edited);
+    expect(updated).toMatchObject({ prompt: fields.prompt });
+    expect(updated.type === 'dialogue_completion' && updated.options[1]?.images[0]?.url).toBe(
+      'https://x.test/b-v2.webp',
     );
   });
 });

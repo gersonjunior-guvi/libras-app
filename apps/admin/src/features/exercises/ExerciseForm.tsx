@@ -4,6 +4,7 @@ import {
   AdminExerciseType,
   EXERCISE_MAX_OPTIONS,
   EXERCISE_MIN_OPTIONS,
+  EXERCISE_PROMPT_MAX_LENGTH,
   SaveExerciseRequest,
   type AdminExercise,
   type AdminSign,
@@ -13,7 +14,14 @@ import { useState, type FormEvent } from 'react';
 import { SignSearch } from '@/features/signs/SignSearch';
 import { SignThumb } from '@/features/signs/SignThumb';
 import { errorMessage } from '@/shared/api/errorMessage';
-import { Button, Card, ErrorBanner, hintClassName } from '@/shared/ui';
+import {
+  Button,
+  Card,
+  ErrorBanner,
+  hintClassName,
+  labelClassName,
+  textareaClassName,
+} from '@/shared/ui';
 
 import { exerciseTypes } from './exerciseTypes';
 
@@ -47,13 +55,21 @@ export function ExerciseForm({ signs, initial, onSave, onCancel }: ExerciseFormP
   const [type, setType] = useState<AdminExerciseType>(initial?.type ?? 'sign_to_word');
   const [signIds, setSignIds] = useState<string[]>(initial?.signIds ?? []);
   const [correctSignId, setCorrectSignId] = useState<string | null>(initial?.correctSignId ?? null);
+  // Kept while switching types, so a prompt is not lost to a misclick; sent only when used.
+  const [prompt, setPrompt] = useState(initial?.prompt ?? '');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const signsById = new Map(signs.map((sign) => [sign.id, sign]));
   const chosen = signIds.flatMap((id) => signsById.get(id) ?? []);
   const repeated = repeatedLabels(chosen);
-  const request = SaveExerciseRequest.safeParse({ type, signIds, correctSignId });
+  const needsPrompt = type === 'dialogue_completion';
+  const request = SaveExerciseRequest.safeParse({
+    type,
+    signIds,
+    correctSignId,
+    prompt: needsPrompt ? prompt : undefined,
+  });
   const canSave = request.success && repeated.length === 0 && !saving;
   const full = signIds.length >= EXERCISE_MAX_OPTIONS;
 
@@ -118,6 +134,22 @@ export function ExerciseForm({ signs, initial, onSave, onCancel }: ExerciseFormP
             ))}
           </div>
         </fieldset>
+
+        {needsPrompt && (
+          <label className={labelClassName}>
+            Situação
+            <textarea
+              className={textareaClassName}
+              value={prompt}
+              maxLength={EXERCISE_PROMPT_MAX_LENGTH}
+              placeholder="Ex.: Você esbarrou sem querer em alguém. Qual sinal você faz?"
+              onChange={(event) => setPrompt(event.target.value)}
+            />
+            <span className={hintClassName}>
+              O aluno lê a situação e escolhe o sinal que responde. Não escreva o nome da resposta.
+            </span>
+          </label>
+        )}
 
         <fieldset className="grid gap-3">
           <legend className="mb-2 font-semibold">

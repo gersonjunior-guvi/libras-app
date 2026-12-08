@@ -23,9 +23,7 @@ export const SignToWordExercise = z
     id: z.string().min(1),
     type: z.literal('sign_to_word'),
     images: SignImageSequence,
-    options: z
-      .array(z.object({ id: z.string().min(1), label: z.string().min(1) }))
-      .min(2),
+    options: z.array(z.object({ id: z.string().min(1), label: z.string().min(1) })).min(2),
     correctOptionId: z.string().min(1),
   })
   .superRefine(ensureCorrectOptionExists);
@@ -36,15 +34,30 @@ export const WordToSignExercise = z
     id: z.string().min(1),
     type: z.literal('word_to_sign'),
     word: z.string().min(1),
-    options: z
-      .array(z.object({ id: z.string().min(1), images: SignImageSequence }))
-      .min(2),
+    options: z.array(z.object({ id: z.string().min(1), images: SignImageSequence })).min(2),
     correctOptionId: z.string().min(1),
   })
   .superRefine(ensureCorrectOptionExists);
 export type WordToSignExercise = z.infer<typeof WordToSignExercise>;
 
-export const Exercise = z.discriminatedUnion('type', [SignToWordExercise, WordToSignExercise]);
+// A situation ("Você esbarrou em alguém...") and the sign that answers it. The options are
+// signs, as in word_to_sign, but the prompt never names the answer.
+export const DialogueCompletionExercise = z
+  .object({
+    id: z.string().min(1),
+    type: z.literal('dialogue_completion'),
+    prompt: z.string().min(1),
+    options: z.array(z.object({ id: z.string().min(1), images: SignImageSequence })).min(2),
+    correctOptionId: z.string().min(1),
+  })
+  .superRefine(ensureCorrectOptionExists);
+export type DialogueCompletionExercise = z.infer<typeof DialogueCompletionExercise>;
+
+export const Exercise = z.discriminatedUnion('type', [
+  SignToWordExercise,
+  WordToSignExercise,
+  DialogueCompletionExercise,
+]);
 export type Exercise = z.infer<typeof Exercise>;
 
 export type ExerciseType = Exercise['type'];
@@ -62,5 +75,15 @@ export const WordToSignAnswer = z.object({
 });
 export type WordToSignAnswer = z.infer<typeof WordToSignAnswer>;
 
-export const ExerciseAnswer = z.discriminatedUnion('type', [SignToWordAnswer, WordToSignAnswer]);
+export const DialogueCompletionAnswer = z.object({
+  type: z.literal('dialogue_completion'),
+  optionId: z.string().min(1),
+});
+export type DialogueCompletionAnswer = z.infer<typeof DialogueCompletionAnswer>;
+
+export const ExerciseAnswer = z.discriminatedUnion('type', [
+  SignToWordAnswer,
+  WordToSignAnswer,
+  DialogueCompletionAnswer,
+]);
 export type ExerciseAnswer = z.infer<typeof ExerciseAnswer>;

@@ -31,6 +31,7 @@ export function exerciseFields(exercise: Exercise): AdminExercise {
     type: exercise.type,
     signIds: exercise.options.map((option) => option.id),
     correctSignId: exercise.correctOptionId,
+    ...(exercise.type === 'dialogue_completion' && { prompt: exercise.prompt }),
     payload: exercise,
   };
 }
@@ -58,11 +59,24 @@ export function buildExercise(
       correctOptionId: correct.id,
     });
   }
+  const signOptions = fields.signIds.map((signId) => ({
+    id: signId,
+    images: imagesOf(signOf(signId)),
+  }));
+  if (fields.type === 'dialogue_completion') {
+    return Exercise.parse({
+      id,
+      type: 'dialogue_completion',
+      prompt: fields.prompt,
+      options: signOptions,
+      correctOptionId: correct.id,
+    });
+  }
   return Exercise.parse({
     id,
     type: 'word_to_sign',
     word: correct.label,
-    options: fields.signIds.map((signId) => ({ id: signId, images: imagesOf(signOf(signId)) })),
+    options: signOptions,
     correctOptionId: correct.id,
   });
 }
@@ -80,12 +94,14 @@ export function withSign(exercise: Exercise, sign: CmsSign): Exercise {
       ),
     });
   }
+  const options = exercise.options.map((option) =>
+    option.id === sign.id ? { ...option, images: imagesOf(sign) } : option,
+  );
+  if (exercise.type === 'dialogue_completion') return Exercise.parse({ ...exercise, options });
   return Exercise.parse({
     ...exercise,
     word: isCorrect ? sign.label : exercise.word,
-    options: exercise.options.map((option) =>
-      option.id === sign.id ? { ...option, images: imagesOf(sign) } : option,
-    ),
+    options,
   });
 }
 

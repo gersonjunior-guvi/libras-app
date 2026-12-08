@@ -22,6 +22,17 @@ import {
 } from './exercisesApi';
 import { exerciseTypes } from './exerciseTypes';
 
+function summaryOf(type: AdminExercise['type'], answer: string, prompt: string | undefined) {
+  switch (type) {
+    case 'sign_to_word':
+      return `Mostra o sinal de “${answer}” e pede o nome`;
+    case 'word_to_sign':
+      return `Mostra a palavra “${answer}” e pede o sinal`;
+    case 'dialogue_completion':
+      return `“${prompt ?? ''}” Resposta: “${answer}”`;
+  }
+}
+
 // Which form is open: none, a new exercise or the one with this id.
 type Editing = null | 'new' | string;
 
@@ -67,10 +78,7 @@ function ExerciseCard({
 }) {
   const correct = signsById.get(exercise.correctSignId);
   const answer = correct?.label ?? 'sinal excluído';
-  const prompt =
-    exercise.type === 'sign_to_word'
-      ? `Mostra o sinal de “${answer}” e pede o nome`
-      : `Mostra a palavra “${answer}” e pede o sinal`;
+  const prompt = summaryOf(exercise.type, answer, exercise.prompt);
 
   return (
     <li>
