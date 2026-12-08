@@ -48,7 +48,34 @@ describe('exercise contracts', () => {
   });
 
   it('refuses a type the CMS does not edit', () => {
-    expect(SaveExerciseRequest.safeParse({ ...exercise, type: 'handshape' }).success).toBe(false);
+    expect(SaveExerciseRequest.safeParse({ ...exercise, type: 'video_quiz' }).success).toBe(false);
+  });
+
+  it('needs no answer for match_pairs', () => {
+    const pairs = { type: 'match_pairs', signIds: ['a', 'b', 'c'] };
+
+    expect(SaveExerciseRequest.safeParse(pairs).success).toBe(true);
+    expect(SaveExerciseRequest.safeParse({ ...pairs, signIds: ['a'] }).success).toBe(false);
+  });
+
+  it('spells only with the offered signs, which may repeat', () => {
+    const spell = { type: 'fingerspelling', signIds: ['o', 'v', 'a'], spelling: ['o', 'v', 'o'] };
+
+    expect(SaveExerciseRequest.safeParse(spell).success).toBe(true);
+    expect(SaveExerciseRequest.safeParse({ ...spell, spelling: ['o', 'z'] }).success).toBe(false);
+    expect(SaveExerciseRequest.safeParse({ ...spell, spelling: ['o'] }).success).toBe(false);
+  });
+
+  it('keeps the shown sign of a handshape exercise out of the options', () => {
+    const handshape = {
+      type: 'handshape',
+      shownSignId: 'j',
+      signIds: ['i', 'l'],
+      correctSignId: 'i',
+    };
+
+    expect(SaveExerciseRequest.safeParse(handshape).success).toBe(true);
+    expect(SaveExerciseRequest.safeParse({ ...handshape, shownSignId: 'l' }).success).toBe(false);
   });
 });
 

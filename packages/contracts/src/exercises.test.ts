@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest';
 
 import { Exercise, ExerciseAnswer } from './exercises';
 
-const image = (name: string) => ({ url: `https://cdn.example/${name}.png`, alt: `Sinal de ${name}` });
+const image = (name: string) => ({
+  url: `https://cdn.example/${name}.png`,
+  alt: `Sinal de ${name}`,
+});
 
 const signToWord = {
   id: 'ex-1',
@@ -26,7 +29,50 @@ const wordToSign = {
   correctOptionId: 'b',
 };
 
+const labeled = (id: string, label: string) => ({ id, label, images: [image(id)] });
+
+const matchPairs = {
+  id: 'ex-3',
+  type: 'match_pairs',
+  pairs: [labeled('a', 'A'), labeled('b', 'B')],
+};
+
+const fingerspelling = {
+  id: 'ex-4',
+  type: 'fingerspelling',
+  word: 'OVO',
+  options: [labeled('v', 'V'), labeled('o', 'O')],
+  correctOptionIds: ['o', 'v', 'o'],
+};
+
+const handshape = {
+  id: 'ex-5',
+  type: 'handshape',
+  sign: labeled('j', 'J'),
+  options: [labeled('i', 'I'), labeled('l', 'L')],
+  correctOptionId: 'i',
+};
+
 describe('Exercise', () => {
+  it.each([matchPairs, fingerspelling, handshape])('accepts a valid $type exercise', (exercise) => {
+    expect(Exercise.parse(exercise)).toEqual(exercise);
+  });
+
+  it('rejects pairs with a repeated id', () => {
+    const pairs = [labeled('a', 'A'), labeled('a', 'B')];
+    expect(Exercise.safeParse({ ...matchPairs, pairs }).success).toBe(false);
+  });
+
+  it('rejects a spelling that needs a sign outside the options', () => {
+    const result = Exercise.safeParse({ ...fingerspelling, correctOptionIds: ['o', 'z'] });
+
+    expect(result.error?.issues[0]?.path).toEqual(['correctOptionIds']);
+  });
+
+  it('rejects a handshape answer that is not among the options', () => {
+    expect(Exercise.safeParse({ ...handshape, correctOptionId: 'j' }).success).toBe(false);
+  });
+
   it('accepts a valid sign_to_word exercise', () => {
     expect(Exercise.parse(signToWord)).toEqual(signToWord);
   });
@@ -47,7 +93,10 @@ describe('Exercise', () => {
   });
 
   it('rejects an image without alt text', () => {
-    const result = Exercise.safeParse({ ...signToWord, images: [{ url: 'https://cdn.example/x.png', alt: '' }] });
+    const result = Exercise.safeParse({
+      ...signToWord,
+      images: [{ url: 'https://cdn.example/x.png', alt: '' }],
+    });
 
     expect(result.success).toBe(false);
   });
@@ -57,7 +106,9 @@ describe('Exercise', () => {
   });
 
   it('rejects fewer than two options', () => {
-    expect(Exercise.safeParse({ ...signToWord, options: [signToWord.options[0]] }).success).toBe(false);
+    expect(Exercise.safeParse({ ...signToWord, options: [signToWord.options[0]] }).success).toBe(
+      false,
+    );
   });
 });
 
