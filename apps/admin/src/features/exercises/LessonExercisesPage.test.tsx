@@ -128,6 +128,91 @@ describe('LessonExercisesPage', () => {
     expect(getLessonExercises).toHaveBeenCalledTimes(2);
   });
 
+  it('creates a fingerspelling exercise, repeating a sign', async () => {
+    const user = userEvent.setup();
+    render(<LessonExercisesPage lessonId="vogais" />);
+    const form = await openNewForm(user);
+
+    await user.click(within(form).getByLabelText(/Soletração/));
+    await addSign(user, form, 'B');
+    await addSign(user, form, 'C');
+    expect(saveButton(form).disabled).toBe(true);
+    for (const letter of ['C', 'B', 'C']) {
+      await user.click(
+        within(form).getByRole('button', { name: `Acrescentar “${letter}” à palavra` }),
+      );
+    }
+    expect(within(form).getByLabelText('Palavra').textContent).toBe('CBC');
+    await user.click(saveButton(form));
+
+    expect(createExercise).toHaveBeenCalledWith('vogais', {
+      type: 'fingerspelling',
+      signIds: ['b', 'c'],
+      spelling: ['c', 'b', 'c'],
+    });
+  });
+
+  it('creates a handshape exercise about a sign outside the options', async () => {
+    const user = userEvent.setup();
+    render(<LessonExercisesPage lessonId="vogais" />);
+    const form = await openNewForm(user);
+
+    await user.click(within(form).getByLabelText(/Mesma mão/));
+    await user.type(within(form).getByLabelText('Escolher o sinal mostrado'), 'A');
+    await user.click(within(form).getByRole('button', { name: '+ A' }));
+    await addSign(user, form, 'B');
+    await addSign(user, form, 'C');
+    await user.click(saveButton(form));
+
+    expect(createExercise).toHaveBeenCalledWith('vogais', {
+      type: 'handshape',
+      shownSignId: 'a',
+      signIds: ['b', 'c'],
+      correctSignId: 'b',
+    });
+  });
+
+  it('previews pairs and spelling', async () => {
+    const labeled = (id: string) => ({ id, label: id.toUpperCase(), images: [image(id)] });
+    vi.mocked(getLessonExercises).mockResolvedValue({
+      lesson: { id: 'vogais', title: 'Vogais' },
+      exercises: [
+        {
+          id: 'pairs',
+          type: 'match_pairs',
+          signIds: ['a', 'b'],
+          payload: { id: 'pairs', type: 'match_pairs', pairs: [labeled('a'), labeled('b')] },
+        },
+        {
+          id: 'spell',
+          type: 'fingerspelling',
+          signIds: ['a', 'b'],
+          spelling: ['b', 'a'],
+          payload: {
+            id: 'spell',
+            type: 'fingerspelling',
+            word: 'BA',
+            options: [labeled('a'), labeled('b')],
+            correctOptionIds: ['b', 'a'],
+          },
+        },
+      ],
+    });
+    const user = userEvent.setup();
+    render(<LessonExercisesPage lessonId="vogais" />);
+    expect(await screen.findByText('Pede para soletrar “BA”')).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Pré-visualizar' }));
+
+    const phone = screen.getByRole('figure');
+    const press = (name: string) => user.click(within(phone).getByRole('button', { name }));
+    for (const name of ['A', 'B', 'Verificar']) await press(name);
+    expect(within(phone).getByRole('status').textContent).toContain('Isso!');
+
+    await press('Continuar');
+    for (const name of ['Opção 1', 'Opção 2', 'Verificar']) await press(name);
+    expect(within(phone).getByRole('status').textContent).toContain('Ainda não');
+  });
+
   it('does not save options with the same name', async () => {
     const user = userEvent.setup();
     render(<LessonExercisesPage lessonId="vogais" />);

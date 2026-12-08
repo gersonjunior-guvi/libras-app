@@ -22,6 +22,22 @@ import {
 } from './exercisesApi';
 import { exerciseTypes } from './exerciseTypes';
 
+// What the exercise asks, in one line.
+function promptOf(exercise: AdminExercise, labelOf: (signId: string) => string): string {
+  switch (exercise.type) {
+    case 'sign_to_word':
+      return `Mostra o sinal de “${labelOf(exercise.correctSignId)}” e pede o nome`;
+    case 'word_to_sign':
+      return `Mostra a palavra “${labelOf(exercise.correctSignId)}” e pede o sinal`;
+    case 'match_pairs':
+      return 'Pede para ligar cada sinal ao nome dele';
+    case 'fingerspelling':
+      return `Pede para soletrar “${exercise.spelling.map(labelOf).join('')}”`;
+    case 'handshape':
+      return `Mostra o sinal de “${labelOf(exercise.shownSignId)}” e pede outro com a mesma mão`;
+  }
+}
+
 // Which form is open: none, a new exercise or the one with this id.
 type Editing = null | 'new' | string;
 
@@ -65,12 +81,8 @@ function ExerciseCard({
   onMove: (step: -1 | 1) => void;
   onDelete: () => void;
 }) {
-  const correct = signsById.get(exercise.correctSignId);
-  const answer = correct?.label ?? 'sinal excluído';
-  const prompt =
-    exercise.type === 'sign_to_word'
-      ? `Mostra o sinal de “${answer}” e pede o nome`
-      : `Mostra a palavra “${answer}” e pede o sinal`;
+  const prompt = promptOf(exercise, (id) => signsById.get(id)?.label ?? 'sinal excluído');
+  const correctSignId = 'correctSignId' in exercise ? exercise.correctSignId : null;
 
   return (
     <li>
@@ -111,7 +123,7 @@ function ExerciseCard({
         </div>
         <ul className="flex flex-wrap gap-2" aria-label={`Opções do exercício ${number}`}>
           {exercise.signIds.map((id) => (
-            <OptionChip key={id} sign={signsById.get(id)} correct={id === exercise.correctSignId} />
+            <OptionChip key={id} sign={signsById.get(id)} correct={id === correctSignId} />
           ))}
         </ul>
       </Card>
